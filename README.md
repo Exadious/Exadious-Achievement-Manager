@@ -8,7 +8,7 @@
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
   <p><strong>Deutsch · English · Русский · Français</strong></p>
-  <p><a href="#schnellstart">Schnellstart</a> · <a href="#bedienung">Bedienung</a> · <a href="#build-mit-powershell">Entwicklung</a> · <a href="ROADMAP.md">Roadmap</a></p>
+  <p><a href="#schnellstart">Schnellstart</a> · <a href="#bedienung">Bedienung</a> · <a href="#build-mit-powershell">Entwicklung</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="ROADMAP.md">Roadmap</a></p>
 </div>
 
 ---
@@ -25,7 +25,7 @@ Im Dashboard kannst du deine Bibliothek durchsuchen, seltene Achievements finden
 | Fortschritt und Seltenheit | Pause und Wiederaufnahme | Profile und Benachrichtigungen |
 
 > [!IMPORTANT]
-> Das GitHub-Quellarchiv enthält den Quellcode. Für eine Installation aus dem Repository folge zuerst der [Build-Anleitung](#build-mit-powershell) und anschließend der [Installation](#installation). SteamKit-Schreibfunktionen sind experimentell.
+> [Plugin-ZIP für 1.0.0 herunterladen](https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip) · [Changelog](CHANGELOG.md) · [Aus dem Quellcode bauen](#build-mit-powershell)
 
 ## Schnellstart
 
@@ -90,9 +90,9 @@ Für einen reinen Lesebetrieb gegenüber Steam die App-Liste leer lassen und kei
 
 ## Ausführliche Funktionsreferenz
 
-Die folgenden Abschnitte nennen die Einführungsversion der jeweiligen Funktion. Die Anleitung oben gilt für das aktuelle Release.
+Die [Versionshistorie](CHANGELOG.md) beschreibt die Änderungen je Release.
 
-## Version 0.32.0
+### Persönliche Einstellungen
 
 Unter „Einstellungen“ werden Änderungen sofort in diesem Browser für die jeweilige Dashboard-Adresse gespeichert. Die Startseite gilt für Aufrufe ohne Seitenangabe. Direkte Links wie `#automation` haben Vorrang.
 
@@ -103,23 +103,23 @@ Unter „Einstellungen“ werden Änderungen sofort in diesem Browser für die j
 
 „Einstellungen zurücksetzen“ stellt nach Bestätigung die lokalen Vorgaben einschließlich Sprache, Theme und Kurzmeldungen wieder her. Lesestand, Steam-Daten, Warteschlangen und ASF-Konfiguration bleiben erhalten.
 
-## Version 0.31.0
+### Benachrichtigungen
 
 Die Glocke zeigt die letzten 50 Automatikmeldungen des ausgewählten Bots, neueste zuerst. Der Zeitplan speichert sie auch bei geschlossenem Dashboard. Bestätigte Freischaltungen und bereits erreichte Erfolge werden getrennt ausgewiesen. Ältere Zeitpläne beginnen ohne Meldungen.
 
 „Nur wichtige“ zeigt Fehler, Unterbrechungen und Spielabschlüsse. „Alle als gelesen markieren“ gilt auch für ausgeblendete Meldungen. Der Lesestand bleibt je Bot und Steam-Konto im Browser gespeichert. Unter Einstellungen → Kurzmeldungen stehen „Alle“, „Nur wichtige“ und „Aus“ zur Wahl. Die Glocke bleibt verfügbar. Kurzmeldungen erscheinen bei geöffnetem Dashboard nach der nächsten Aktualisierung. Es gibt keinen externen Versand und keine Browser-Push-Berechtigung.
 
-## Version 0.30.0
+### Mehrere Spiele einreihen
 
 Pro Bot kann eine Folge von Spielen geplant werden. Unter **Automatisierung → Spiel hinzufügen** ein Spiel aus der Bibliothek öffnen und unter **Achievements → Legit Game Unlock** den Zeitplan prüfen. Erst die ausdrückliche Bestätigung reiht das Spiel ein. Für jedes Spiel gelten weiterhin die SteamKit-Freigabe in `SteamKitApps`, vollständige Zustände und gespeicherte Bitfelder. Außerhalb von Portal 2 sind zwei bis fünf öffentliche, vollständige Vergleichsprofile erforderlich.
 
 Das aktive Spiel behält seine Restzeit. Wartende Spiele lassen sich verschieben oder entfernen. Nach dem letzten bestätigten Schritt wird der nächste Plan atomar gespeichert und erneut mit Steam abgeglichen. Der erste noch offene Schritt startet mit seiner eigenen Wartezeit. Bereits erreichte Ziele werden übersprungen. Eine manuelle Pause gilt für die gesamte Reihe und bleibt nach Neustarts bestehen. Bei einem blockierenden Fehler bleibt die Restliste angehalten. Vor der Neuplanung die Restliste leeren. **Gesamte Warteschlange stoppen** beendet den aktiven Auftrag und entfernt alle wartenden Spiele.
 
-Einzelpläne aus 0.29.0 werden weiter gelesen. Vor einem Downgrade mit mehreren Spielen das Zeitplanverzeichnis sichern. Alte Versionen kennen das Feld `Following` nicht.
+Vor einem Downgrade das Zeitplanverzeichnis sichern und die Unterstützung für wartende Spiele prüfen.
 
 Die IPC-Vorschau enthält `BehindApp` und `Position`. Bei einem aktiven oder pausierten Plan hängt `start` das bestätigte Spiel an. `status` für die aktive App liefert `Waiting` mit App-ID, Name, Schrittzahl und Mindestwartezeit in Sekunden. `earlier`, `later` und `remove` adressieren die aktive App und erwarten die App-ID des wartenden Spiels als einziges Argument und `Confirm=true`. `stopQueue` erwartet leere Argumente und `Confirm=true`. Das bisherige IPC-`stop` gilt nur für einen Einzelplan.
 
-## Version 0.29.0
+### Sicherungen und Verlaufsfilter
 
 Backups und Verlauf lassen sich nach Zeitraum, Umfang und Typ filtern. Die Zeiträume reichen vom aktuellen Zeitpunkt jeweils 24 Stunden oder 7, 30 bzw. 90 Tage zurück. Die Kopfzahlen beziehen sich auf alle aktiven Einträge, der Trefferzähler auf die Filter. Eine Suche nach der Backup-ID verbindet Sicherungen mit den zugehörigen Ereignissen. Die Verlaufssuche umfasst auch Vorher- und Nachher-Werte.
 
@@ -129,7 +129,7 @@ Backups und Verlauf lassen sich nach Zeitraum, Umfang und Typ filtern. Die Zeitr
 
 Die IPC-Abfragen `Backups` und `History` unterstützen `q`, `app`, `days=0|1|7|30|90`, `scope=all|bot|game` und `filter=latest|oldest`. Der Verlauf unterstützt zusätzlich `filter=errors` und `kind=all|steam|local|linked|changes`. Für Sicherungen gelten `kind=all|manual|auto|steam-before|import` sowie `Backups?inspect=<ID>` für die Einzelprüfung.
 
-## Version 0.28.0
+### Dashboard und Diagramme
 
 Das Dashboard zeigt die Anzahl der Spiele, die Summe der bekannten Steam-Spielzeiten in Stunden, lokale Favoriten und Sicherungen. Die fünf meistgespielten Spiele lassen sich direkt öffnen. Ihre Balken beziehen sich auf das Spiel mit der höchsten Spielzeit.
 
@@ -137,7 +137,7 @@ Ohne Spielauswahl zeigt das Ringdiagramm die Bibliothek. Der Zeitverlauf zählt 
 
 Die Umschaltung zwischen 7 und 30 UTC-Kalendertagen einschließlich heute funktioniert lokal. Einzelne Balken zeigen per Berührung, Tastaturfokus oder Maus den Tageswert. Die IPC-Abfrage `Dashboard?app=620` liefert die aggregierten Spielwerte für Portal 2. Ohne App-ID liest das Dashboard keine einzelnen Achievement-Listen.
 
-## Version 0.27.0
+### Details und Seltenheit
 
 Unter Achievements öffnet **Details** die globale Steam-Freischaltquote, die API-ID, Sichtbarkeit, DLC-Zuordnung, Freischaltzeit, Statusquelle und Favoritenmarkierung. Die Suche erfasst auch Beschreibungen. Die Sortierungen nach globaler Quote zeigen unbekannte Werte zuletzt.
 
@@ -145,19 +145,17 @@ Die globalen Quoten stammen aus [ISteamUserStats.GetGlobalAchievementPercentages
 
 IPC für Achievements unterstützt zusätzlich `rarity=all|ultra|rare|normal|common|missing`, `visibility=all|visible|hidden`, `scope=all|base|dlc` und `sort=rare|common`. Für globale Quoten ohne Einschränkung `rarity=all` angeben. Die Zusatzfilter gelten für die aktuelle Ansicht einschließlich **Alle Treffer**. Profile speichern weiterhin den Hauptfilter und die konkrete Auswahl.
 
-## Version 0.26.0
+### Ansichten der Spielebibliothek
 
 Die Spielebibliothek öffnet sich standardmäßig mit responsiven Kacheln. Die gesamte Kachel öffnet das Spiel. Der Wechsel zur Liste erhält Suchbegriff, Sortierung und Seite. Der Browser merkt sich die Ansicht lokal.
 
 Beim Fortsetzen zeigt das Dashboard die laufende Steam-Prüfung an und sperrt eine zweite Fortsetzung. Während einer Prüfung aktualisiert es den lokalen Auftragsstatus alle zwei Sekunden. Der erste Warteschlangeneintrag und der Countdown verwenden dieselbe Restzeit. Auf der Automatisierungsseite bleiben geöffnete Details und die Scrollposition der Liste beim Schrittwechsel erhalten.
 
-## Automatisierung ab 0.25.0
+### Automatisierung steuern
 
 Pro Bot bleibt ein Zeitplan aktiv. Unter **Automatisierung** zeigt das Dashboard die Restzeit sekundengenau auf Basis der letzten Statusabfrage, die frühestmögliche Endzeit und die von Steam bestätigten Schritte. Bereits erspielte Erfolge werden beim Fortsetzen und bei der nächsten Schrittprüfung berücksichtigt. Die Zeit im Verlauf bezeichnet die Prüfung. Für frühere Versionen bleibt nur der Zähler erhalten. Bei erfolgreichem Abschluss erscheint im geöffneten Dashboard für den ausgewählten Bot eine Meldung.
 
 **Pausieren** speichert während der Wartezeit die Restzeit. Die Pause bleibt über Anmeldungen und Neustarts hinweg bestehen. **Fortsetzen** erfordert eine Bestätigung und eine erneute Steam-Prüfung. Stoppen beendet den Plan dauerhaft. Die IPC-Aktionen `pause` und `resume` verwenden leere Argumentlisten und nur bei `resume` den Wert `Confirm=true`.
-
-Version 1.0.0 für [ASF 7.0.0.12](https://github.com/JustArchiNET/ArchiSteamFarm/releases/tag/7.0.0.12) und .NET 11. Eigenständiges Plugin ohne Abhängigkeit von anderen Achievement-Managern.
 
 ## Build mit PowerShell
 
@@ -198,7 +196,7 @@ Grundlage sind die [offizielle Vorlage](https://github.com/JustArchiNET/ASF-Plug
 
 IPlugin liefert Name, Version und OnLoaded. IASF.OnASFInit liest die globale Konfiguration. IBot.OnBotInit und OnBotDestroy verwalten die Instanzen im threadsicheren BotService. List() liest Namen, SteamID64 und Anmeldestatus bei jedem Aufruf frisch. Eine unbekannte ID wird als null dargestellt. Auch deaktivierte Bots können geladen sein. Die Liste ist über Commands und IPC abrufbar.
 
-## Lesebefehle ab Version 0.2.0
+## Lesebefehle
 
 Die Befehle gelten für den angesprochenen Bot. Nur ASF Master und Owner erhalten Antworten. In der ASF-Konsole entfällt das Chat-Präfix. AppID 620 ist ein Beispiel und muss für Detailabfragen in der Bibliothek vorhanden sein.
 
@@ -226,7 +224,7 @@ Das binäre KeyValue-Schema bestimmt die Interpretation der Statistikwerte als I
 
 Die xUnit-Tests verwenden lokale SteamKit-Antwortobjekte, ein binäres Testschema und simulierte Sitzungen. Der ASF-Ladetest mit deaktivierten Bots prüft keine Live-Antworten. Für eine manuelle Prüfung mit angemeldetem Bot zunächst `!ach games` ausführen und dann eine gelistete AppID mit `!ach list` und `!ach stats` abrufen.
 
-## Phase 3 – lokale Verwaltung
+## Lokale Verwaltung
 
 Alle Befehle erfordern Master oder Owner und einen angemeldeten Bot für die eindeutige Kontozuordnung. AppID, API und Statistik-ID in den Beispielen durch Werte aus games, list und stats ersetzen. Die Anzeigenamen können vom API-Identifier abweichen.
 
@@ -247,10 +245,9 @@ Mit `off` anstelle von `on` oder dem UTC-Wert wird der Eintrag entfernt. Profiln
 
 ### Sicherungen und Historie
 
-Ab 0.23.0 zeigt die Liste die neuesten 20 Sicherungen je Bot und Steam-Konto, über alle Spiele hinweg. Beim Anlegen einer Sicherung entfernt das Plugin ältere Sicherungen über dem Limit automatisch. Dies gilt auch für Importe, automatische Sicherungen und Sicherungen vor Steam-Änderungen. Nach einem Update bleibt ein größerer Altbestand bis zur nächsten Sicherung auf der Festplatte. Vor dem Update bei Bedarf mit `!ach archive` archivieren.
+Die Liste zeigt die neuesten 20 Sicherungen je Bot und Steam-Konto, über alle Spiele hinweg. Beim Anlegen einer Sicherung entfernt das Plugin ältere Sicherungen über dem Limit automatisch. Dies gilt auch für Importe, automatische Sicherungen und Sicherungen vor Steam-Änderungen. Nach einem Update bleibt ein größerer Altbestand bis zur nächsten Sicherung auf der Festplatte. Vor dem Update bei Bedarf mit `!ach archive` archivieren.
 
 Unter **Backups → Löschen** kann eine einzelne Sicherung nach Bestätigung endgültig gelöscht werden. Die zugehörige Wiederherstellung und gegebenenfalls „Rückgängig“ sind danach nicht mehr verfügbar. Verlauf, ZIP-Archive, exportierte Dateien, Spielstände bei Steam und Zeitpläne bleiben erhalten.
-
 
 | Chat-Befehl | Funktion |
 | --- | --- |
@@ -282,7 +279,7 @@ Im ASF-Arbeitsverzeichnis liegt `config/ASFAchievementManager/<SteamID64>/<SHA25
 
 Im Standardbetrieb bleibt Steam schreibgeschützt. Der optionale SteamKit-Modus und der separate Publisher-Betrieb sind unten beschrieben. Ein Live-Test mit einem angemeldeten Konto steht noch aus.
 
-## Phase 4 – Commands und ASF-IPC
+## Befehle und ASF-IPC
 
 * `!ach help games`, `!ach help local`, `!ach help backup` und `!ach version` zeigen Syntax bzw. Version.
 * `!ach bots [Seite]` listet die für den Absender zugänglichen Bots. `!ach bot Demo` zeigt den Verbindungsstatus. `!ach bot Demo games time` führt einen einzelnen Befehl für Demo aus. Es gibt keine dauerhafte Bot-Auswahl. Botnamen exakt schreiben. Für fremde Bots benötigt ein Master die Master- oder Owner-Berechtigung am Zielbot. ASF Owner hat globalen Zugriff.
@@ -326,7 +323,7 @@ Arguments enthält die einzelnen Argumente des jeweiligen Commands ohne Präfix 
 
 Nach dem Release-Build mit PowerShell 7.3+ `.\Tests\Test-Ipc.ps1 -Dotnet .\.sdk\dotnet.exe` ausführen. Bei globalem SDK kann der Parameter entfallen. Das Skript verwendet das geprüfte ASF-generic.zip, einen unabhängigen Host in Tests/bin, zwei deaktivierte Bots, ein zufälliges Testpasswort und einen dynamischen Loopback-Port. Es prüft Authentifizierung, Fehlermeldungen, Command-Routing und OpenAPI. Logs und Hostdateien verbleiben im ignorierten Testverzeichnis. Erfolgreiche Datenabfragen werden mit simulierten Steam-Antworten in den xUnit-Tests geprüft.
 
-## Phase 5 – Webinterface
+## Webinterface
 
 Mit aktiviertem ASF-IPC nach dem Neustart [Exadious Achievement Manager öffnen](http://localhost:1242/ASFAchievementManager/). Bei abweichendem Port oder PathBase die Adresse anpassen. Das Frontend wird über IWebInterface aus dem Unterordner www geladen. Es braucht keinen separaten Webserver. Der Pfad /Api/ASFAchievementManager ist die API-Basis. Auf mobilen Geräten öffnet das Menü oben links die Navigation.
 
@@ -359,7 +356,7 @@ Standardmäßig ist der Modus aus. In config/ASF.json den vorhandenen Abschnitt 
 }
 ```
 
-ASF neu starten. Ohne Liste oder mit leerer Liste ist die Funktion aus. Bei aktivem IPC muss ein IPCPassword gesetzt sein. Ab 0.17.1 können freigegebene Achievements über HTTP ohne zusätzliche Transportkonfiguration geändert werden. Statistikänderungen erfordern HTTPS oder Loopback. Die SteamKit-Liste hat bei Überschneidungen Vorrang vor der Publisher-Konfiguration. Der Ablauf wechselt bei einem Fehler nicht automatisch die Methode.
+ASF neu starten. Ohne Liste oder mit leerer Liste ist die Funktion aus. Bei aktivem IPC muss ein IPCPassword gesetzt sein. Es können freigegebene Achievements über HTTP ohne zusätzliche Transportkonfiguration geändert werden. Statistikänderungen erfordern HTTPS oder Loopback. Die SteamKit-Liste hat bei Überschneidungen Vorrang vor der Publisher-Konfiguration. Der Ablauf wechselt bei einem Fehler nicht automatisch die Methode.
 
 1. Als ASF Owner mit `!ach bot Demo support 620` das Schema prüfen. Die Ausgabe beschreibt Kandidaten, keine bestätigte Schreibberechtigung von Steam. `!ach bot Demo list 620` und `!ach bot Demo stats 620` zeigen die verwendeten Bezeichner.
 2. Vorschau mit `!ach bot Demo unlock 620 WIN`, `!ach bot Demo reset 620 WIN` oder `!ach bot Demo setstat 620 3 14 4 1.25` anfordern. Die Werte sind Beispiele. Für Statistiken folgen auf die AppID Paare aus StatID und Wert. Bei Float einen Dezimalpunkt verwenden. Ein Reset betrifft nur ausdrücklich genannte Achievements. Es gibt keinen globalen Reset.
@@ -414,8 +411,7 @@ Die jeweils letzte Vorschau pro Bot ist zwei Minuten gültig und an Bot, Konto, 
 
 Die Tests verwenden simulierte Antworten und einen lokalen HTTP-Testadapter. Die echte Publisher-API wurde weder mit Schlüsseln noch mit produktiven Konten getestet. Der IPC-Test muss in einer Umgebung ohne aktive Publisher-Freigaben laufen.
 
-
-## 0.16.0 – Minimalabfrage und optionale Nullinitialisierung
+## Minimalabfrage und optionale Nullinitialisierung
 
 Bei übereinstimmend leeren Standardantworten für Portal 2 wird ClientGetUserStats wie bei [CatPoweredPlugins](https://github.com/CatPoweredPlugins/ASFAchievementManager/blob/main/ASFAchievementManager/AchievementHandler.cs) mit Spiel- und Steam-ID ohne CRC und Schemaversion angefragt. Bestätigte Rohwerte mit passender CRC und identischem Schema haben Vorrang. Die Diagnose unter Statistiken zeigt die Minimalabfrage separat.
 
@@ -432,9 +428,9 @@ Die optionale Einstellung im vorhandenen Abschnitt der ASF.json ist standardmä�
 
 Nur bei `true`, 0/51, passenden leeren Standardantworten, leerer Minimalabfrage und leeren CRC-Gegenproben ist die Ausnahme für Weckruf in Feld 0, Bit 1 möglich. Die einzige zulässige Lücke ist Bit 0. Die Schutz- und Schema-Prüfungen bleiben aktiv. **Ein gesetztes Bit 0 könnte verloren gehen.** Ein Backup kann einen unbekannten Rohwert nicht wiederherstellen. Vorschau und Bestätigung prüfen die Daten getrennt.
 
-Die ASF-Owner-Befehle benötigen keinen Web-Proxy. HTTP überträgt Passwort und Befehle unverschlüsselt. Die Befehle `!ach bot Exadious support 620` und `!ach bot Exadious unlock 620 ACH.SURVIVE_CONTAINER_RIDE` prüfen bzw. erstellen eine Vorschau. Erst eine separate Bestätigung sendet Daten an Steam.
+Die ASF-Owner-Befehle benötigen keinen Web-Proxy. HTTP überträgt Passwort und Befehle unverschlüsselt. Die Befehle `!ach bot Demo support 620` und `!ach bot Demo unlock 620 ACH.SURVIVE_CONTAINER_RIDE` prüfen bzw. erstellen eine Vorschau. Erst eine separate Bestätigung sendet Daten an Steam.
 
-## 0.15.0 – CRC-Gegenprobe und HTTPS hinter NGINX Proxy Manager
+## CRC-Gegenprobe und HTTPS hinter NGINX Proxy Manager
 
 Bei zwei übereinstimmenden leeren Antworten für Portal 2 wiederholt die Statistikansicht beide Leseabrufe einmal mit der abweichenden lokalen Statistik-CRC 0xFFFFFFFF. Das ist eine experimentelle Prüfung auf eine mögliche Cache-Antwort. Das Protokoll garantiert damit keinen vollständigen Abruf. Die Diagnose zeigt Bit 0 nur bei expliziter Feld-ID und Wert in beiden Gegenproben, übereinstimmendem Schema und passender Versionsprüfung. Diese Antworten bleiben getrennt von Freigaben, Backups und Schreibaufträgen.
 
@@ -446,26 +442,26 @@ Bei zwei übereinstimmenden leeren Antworten für Portal 2 wiederholt die Statis
 4. NGINX muss Host, X-Forwarded-For und X-Forwarded-Proto korrekt setzen. Am TLS-Endpunkt das Protokoll aus dem tatsächlichen Verbindungsschema übernehmen. Vom Client vorgegebene Protokollangaben dürfen die Entscheidung nicht beeinflussen. Bei eigener NGINX-Konfiguration die wirksamen Direktiven der Proxy-Location prüfen.
 5. Über die HTTPS-Adresse unter /ASFAchievementManager/ die Einstellungen öffnen. „ASF erkennt HTTPS“ bestätigt die serverseitige Erkennung. Wer ausschließlich HTTPS zulassen möchte, muss den direkten HTTP-Zugriff am Netzwerk oder Proxy sperren. ASF-Kommandos und andere IPC-Endpunkte zusätzlich durch Netzwerkregeln absichern.
 
-## 0.14.0 – Portal 2 und Bit 0
+### Portal 2 und Bit 0
 
 Im geprüften Schema sind in Feld 0 die Bits 1 bis 31 Achievements zugeordnet. Bit 0 fehlt in der Zuordnung. Über seine Bedeutung oder seinen Wert sagt das Schema nichts aus. Die [Weckruf-Vorschau](Weckruf-Vorschau.md) zeigt beide möglichen Ergebnisse getrennt. Ohne Rohwert bleibt die Erstfreischaltung für diese Maske gesperrt. Eine fehlende oder doppelte Statistik-ID verhindert die Schreibfreigabe. Bei explizitem Rohwert erhält die bestehende Bitoperation alle Nachbarbits.
 
-## 0.13.0 – Experimentelle Erstfreischaltung über die ASF-Bot-Sitzung
+### Experimentelle Erstfreischaltung
 
 Die einzige Ausnahme von der Rohwertpflicht gilt für „Weckruf“ in Portal 2 mit aktiver SteamKit-Freigabe. Zwei leere Antworten mit gleicher Schema-Datei und expliziter CRC 0, genau 0/51, eindeutige Namen und eine vollständige Zuordnung aller 32 Bits des Zielblocks sind erforderlich. Schutzmerkmale, Fortschrittsregeln oder abweichende Startwerte im Block sperren die Erstfreischaltung. Der Ausgangswert ist abgeleitet. Die Annahme durch Steam wurde nicht live geprüft.
 
-1. Als ASF-Owner mit `!ach bot Exadious support 620` die Voraussetzungen ohne Schreibprobe prüfen. Das Plugin zeigt den Befund auch auf der Achievement-Seite. Die bisherige Simulation bleibt separat.
-2. Mit `!ach bot Exadious unlock 620 ACH.SURVIVE_CONTAINER_RIDE` eine Vorschau für die Bot-Sitzung anfordern. Die Vorschau schreibt nichts. Die Webvorschau erfordert eine separate Bestätigung im selben Transportmodus.
+1. Als ASF-Owner mit `!ach bot Demo support 620` die Voraussetzungen ohne Schreibprobe prüfen. Das Plugin zeigt den Befund auch auf der Achievement-Seite. Die bisherige Simulation bleibt separat.
+2. Mit `!ach bot Demo unlock 620 ACH.SURVIVE_CONTAINER_RIDE` eine Vorschau für die Bot-Sitzung anfordern. Die Vorschau schreibt nichts. Die Webvorschau erfordert eine separate Bestätigung im selben Transportmodus.
 3. Nur bei gewünschter echter Änderung innerhalb von zwei Minuten den ausgegebenen Bestätigungsbefehl im selben Kanal verwenden. Dann liest ASF die Daten erneut und prüft zusätzlich den Schema-Hash. Erst nach erfolgreicher Prüfung und lokalem Backup wird ein einzelner Block gesendet. Ein Backup kann die Steam-Änderung nicht automatisch rückgängig machen.
 4. Bei fehlender Bestätigung den Zustand vor jedem weiteren Versuch erneut prüfen. Der Gesamtfortschritt allein gilt nicht als Erfolgsnachweis.
 
-## 0.12.0 – Schreibfreie Vorschau für Weckruf
+### Schreibfreie Vorschau für Weckruf
 
 Unter Portal 2 → Achievements erscheint „Schreibfreie Vorschau · Weckruf“, wenn beide Statistikantworten übereinstimmend leer sind und Steam ausdrücklich null Freischaltungen bei passender Gesamtzahl meldet. Der bestehende IPC-Leseendpunkt liefert dann zusätzlich `Preview`. Bei vollständiger und eindeutiger Zuordnung aller Achievement-Namen zeigt die Ansicht Feldnummer, Bitposition und Masken. Sonst bleibt es bei der Fortschrittsvorschau.
 
 Die Simulation enthält keinen vollständigen Zielrohwert. Unbelegte Bits bleiben unbekannt. Die Vorschau lässt sich nicht bestätigen und erzeugt weder einen Schreibauftrag noch einen Backup-Eintrag.
 
-## 0.11.0 – Lokale Startwertvorschau
+## Lokale Startwertvorschau
 
 Wenn beide Abfragen erfolgreich sind, das binäre Schema bytegleich ist, beide Statistik-CRCs ausdrücklich null sind und weder Statistikeinträge noch Achievement-Blöcke vorliegen, berechnet der Manager eine schreibgeschützte Vorschau. Diese Bedingungen sind eine Vorsichtsmaßnahme des Plugins. Sie beweisen keinen neuen Spielstand.
 
@@ -473,7 +469,7 @@ Für Int32, Float und AvgRate gilt der [Steamworks-Startwert für neue Spieler](
 
 Dashboard und Statistikbefehl kennzeichnen die Herkunft. IPC liefert dafür `InitialValue` und `InitialSource` (Schema oder ImplicitZero). `Value` und `Raw` bleiben bei fehlenden Kontowerten leer. Startwerte gelangen weder in Backups noch in Steam-Schreibvorgänge. Es entstehen keine Achievement-Bitfelder.
 
-## 0.10.0 – SteamKit2-Diagnose und Freigabeprüfung
+## SteamKit2-Diagnose und Freigabeprüfung
 
 Unter Statistiken die SteamKit2-Diagnose aufklappen. Der IPC-Wert `Diagnostics` zeigt die Antworten vor der Zusammenführung. Die Übersicht enthält Schema-Größe, Statistik-CRC, Anzahl der Felder und expliziten Nullen sowie bis zu 256 IDs mit hexadezimalen Rohwerten pro Antwort. „fehlt“ bedeutet, dass das Wertfeld im Protobuf fehlt. Bei vollständigen Daten entfällt die zweite Abfrage. Die Diagnose gehört zum zwischengespeicherten Statistikbericht. Sie enthält persönliche Spielstände und sollte nicht öffentlich geteilt werden.
 
@@ -481,13 +477,13 @@ Unter Statistiken die SteamKit2-Diagnose aufklappen. Der IPC-Wert `Diagnostics` 
 
 Für SteamKit-Freigaben werden ergänzende Werte nur bei passender App, erfolgreicher Antwort, identischem binärem Schema, gleicher vorhandener Statistik-CRC und widerspruchsfreien Werten berücksichtigt. Aus Gesamtfortschritt oder Standardwerten entsteht keine Freigabe. Die Oberfläche nennt fehlende Konfiguration und ungeschützten Transport separat. Installation allein aktiviert keine Schreibrechte.
 
-## 0.9.0 – Unvollständige Statistikantworten
+### Unvollständige Statistikantworten
 
 Bei fehlenden Statistik-IDs fragt das Plugin auch dann über ClientGetUserStats nach, wenn die erste Antwort bereits Achievement-Bitfelder oder einzelne Zahlen enthält. Es ergänzt fehlende Werte pro ID. Eine ausdrücklich gemeldete Null bleibt erhalten.
 
 Die 118 Felder im Portal-2-Schema beschreiben mögliche Statistiken. Wie viele davon Steam für ein bestimmtes Konto liefert, kann variieren. Dashboard und Befehl zeigen für fehlende Werte „Kein Kontowert“ und, soweit bekannt, den [Steamworks-Startwert](https://partner.steamgames.com/doc/features/achievements). Solche Felder bleiben schreibgeschützt und werden nicht als Kontowerte gesichert.
 
-## 0.8.0 – Spielebilder und fehlende Nutzerdaten
+### Spielebilder und fehlende Nutzerdaten
 
 In der Bibliothek und bei zuletzt bearbeiteten Apps lädt der Browser das Steam-Titelbild anhand der AppID. Bei einem Ladefehler versucht er das zweite Steam-CDN, danach bei verfügbarem Icon-Hash das Spielsymbol. Zuletzt erscheinen Initialen oder die AppID. An shared.akamai.steamstatic.com und cdn.cloudflare.steamstatic.com gehen die Bildanfragen ohne Referrer oder IPC-Passwort. Bei gesperrten CDNs kann die Darstellung abweichen.
 
@@ -497,7 +493,7 @@ Bleiben Zustände offen, kann GetAchievementsProgress bei exakt passender Gesamt
 
 Eine leere Statistikseite unterscheidet reine Achievement-Schemata, definierte Felder ohne Spielerwerte und fehlende Daten. Das Plugin erfindet keine Statistikwerte. Nach Installation von DLL und www ASF neu starten und die Webseite neu laden. Mit einem angemeldeten Bot die AppIDs 620 und 108710 öffnen, Statusquellen und Statistikhinweise prüfen. Der Release wurde mit synthetischen Kontodaten getestet. Die Bildtests verwenden die echten Steam-CDNs.
 
-## 0.24.0 – Restzeit und Wiederverbindung
+## Restzeit und Wiederverbindung
 
 Während einer Wartephase speichert das Plugin alle 30 Sekunden die Restzeit im bisherigen Zeitplan. Bei einer regulären Pause wird der aktuelle Rest gespeichert. Bei einem abrupten Abbruch gilt der letzte erfolgreiche Speicherstand. Offlinezeit zählt nicht. Auch eine Restzeit unter zwei Minuten bleibt erhalten. Alte Pläne sind lesbar, enthalten vor dem Update aber keine regelmäßigen Zwischenstände. Bei Speicherfehlern pausiert der Auftrag. Die Bot-Anmeldung bleibt Aufgabe von ASF bzw. des Schedulers.
 
@@ -507,7 +503,7 @@ Das Dashboard prüft die IPC-Verbindung alle 15 Sekunden. Bei Ausfällen steigt 
 
 Die aktive Historie wird bei über 2.000 Einträgen oder ab 4 MiB mit mehr als 100 Einträgen geteilt. Ältere Einträge liegen als history-*.json im Kontoordner auf dem NAS. Der Dashboard-Verlauf, Export und die neuen Sicherungen verwenden die aktive Historie. Historienarchive separat sichern, sie werden nicht automatisch gelöscht. Ausstehende Dateilöschungen werden beim nächsten Speichern erneut versucht. Das Dashboard zeigt ihre Anzahl und den Altbestand über 20 Sicherungen an.
 
-## 0.22.0 – Suche, Sprache und Darstellung
+## Suche, Sprache und Darstellung
 
 Unter Spiele aktualisiert sich die Trefferliste 180 Millisekunden nach der letzten Eingabe. Eingabetaste und Suchbutton bleiben verfügbar. Die Kopfzeile verwendet das Steam-Bild des ausgewählten Spiels mit demselben Ersatzbild wie in der Bibliothek.
 
@@ -515,17 +511,17 @@ Unter Einstellungen gibt es Deutsch, Englisch, Russisch und Französisch sowie 1
 
 Beim Update das vollständige www-Verzeichnis einschließlich languages.js und themes.css übernehmen und offene Dashboard-Tabs vollständig neu laden.
 
-## 0.21.0 – Warteschlange
+## Warteschlange
 
 Auf dem Dashboard und unter Achievements zeigt die aufklappbare Warteschlange alle ausstehenden Schritte des bestätigten Auftrags in ihrer Reihenfolge. Die erste Zeile hebt den nächsten Erfolg hervor. Die Zeiten sind frühestmögliche Termine und verschieben sich bei verzögerten Bestätigungen. Bei einer Pause zeigt jede Zeile die Wartezeit ab Wiederaufnahme. Die Anzeige aktualisiert sich alle 15 Sekunden. Bestätigte Schritte entfallen, der Fortschrittszähler bleibt sichtbar. Die Anzeige liest ausschließlich den lokalen Zeitplan.
 
-## 0.20.0 – Automatische Wiederaufnahme
+### Automatische Wiederaufnahme
 
-Ab 0.20.0 speichert das Plugin bestätigte Zeitpläne pro Bot unter `config/ASFAchievementManager/automatic/`. Dieses Verzeichnis im Container dauerhaft einbinden und vor fremden Schreibzugriffen schützen. Ein alter Auftrag aus 0.19.0 muss einmal neu geplant und bestätigt werden.
+Das Plugin speichert bestätigte Zeitpläne pro Bot unter `config/ASFAchievementManager/automatic/`. Dieses Verzeichnis im Container dauerhaft einbinden und vor fremden Schreibzugriffen schützen. Ein alter Auftrag aus 0.19.0 muss einmal neu geplant und bestätigt werden.
 
 Wenn der Scheduler den Bot stoppt oder die Verbindung abbricht, pausiert der Auftrag. Erst nach erneuter Anmeldung desselben Bots mit derselben SteamID prüft das Plugin die aktuellen Zustände und Freigaben. Es überspringt inzwischen erreichte Erfolge. Fehlende Bitfelder, unbekannte Zustände oder neu gesperrte Erfolge außerhalb des Restplans halten den Ablauf an. Der Scheduler bleibt für den Botstart zuständig.
 
-Die Offlinezeit zählt nicht zur Wartezeit. Bis einschließlich 0.23.0 blieben nach der Anmeldung mindestens zwei Minuten bis zum nächsten Schritt und bei einem abrupten Abbruch begann das Intervall erneut. Ab 0.24.0 gilt die gespeicherte Restzeit. Es gibt keine nachgeholten Freischaltungen in Serie. Dashboard und Achievements zeigen Pausengrund, Fortschritt und den nächsten Termin. „Automatik stoppen“ beendet den Auftrag auch offline dauerhaft. Bei einem Speicherfehler vor einem Neustart den gespeicherten Zustand prüfen.
+Die Offlinezeit zählt nicht zur Wartezeit. Es gilt die gespeicherte Restzeit. Es gibt keine nachgeholten Freischaltungen in Serie. Dashboard und Achievements zeigen Pausengrund, Fortschritt und den nächsten Termin. „Automatik stoppen“ beendet den Auftrag auch offline dauerhaft. Bei einem Speicherfehler vor einem Neustart den gespeicherten Zustand prüfen.
 
 ### Automatischer Zeitplan
 
@@ -535,7 +531,7 @@ Die Reihenfolge folgt den Vergleichsrängen. Für jedes Achievement wird je Prof
 
 Nur für SteamKit mit vorhandenen Bitfeldern und vollständigen Freigaben. Maximal ein aktiver oder pausierter Auftrag pro Bot. Bei einem Prüf- oder Schreibfehler Steam und Verlauf prüfen, dann neu planen. Jeder Schritt verwendet die bestehende Vorschau, Backup und Steam-Rückprüfung. HTTP ausschließlich in vertrauenswürdigen Netzen verwenden.
 
-IPC über POST Bots/{bot}/Games/{app}/Automatic/{actionName} mit Authentication, X-ASFAM-Request 1 und LocalOperation. preview erhält die Profil-IDs in Arguments. start benötigt das einmalige Ticket in Arguments und Confirm=true. status und stop erhalten leere Arguments. Für Version 1.0.0 gelten folgende Werte. Der Pfad enthält bei Änderungen an der Warteliste die App-ID des aktuellen Auftrags.
+IPC über POST Bots/{bot}/Games/{app}/Automatic/{actionName} mit Authentication, X-ASFAM-Request 1 und LocalOperation. preview erhält die Profil-IDs in Arguments. start benötigt das einmalige Ticket in Arguments und Confirm=true. status und stop erhalten leere Arguments. Der Pfad enthält bei Änderungen an der Warteliste die App-ID des aktuellen Auftrags.
 
 | Aktion | Arguments | Confirm |
 | --- | --- | --- |
@@ -553,7 +549,7 @@ IPC über POST Bots/{bot}/Games/{app}/Automatic/{actionName} mit Authentication,
 
 Der Zeitplan-Controller akzeptiert maximal 2048 Byte pro Anfrage. Bei einem Kontowechsel die Bot-Liste neu laden. `Notices` in der Bot-Antwort enthält verfügbare Meldungen mit `Id`, `Utc`, `App`, `Kind` und optionalem `Detail`. Bei alten Zeitplänen kann das Feld fehlen.
 
-## 0.18.0 – Portal 2 und Legit Game Unlock
+## Portal 2 und Legit Game Unlock
 
 Im bestehenden Abschnitt `ASFAchievementManager` der ASF.json kann `"AssumeZeroForPortalMissingBlocks": true` ergänzt werden. Standard ist false. App 620 muss in SteamKitApps stehen. Nach einem Neustart wird der fehlende Bereich nur bei übereinstimmenden Rohdaten für Feld 0, passender Zuordnung von 31 und 20 Einträgen, ungeschützten Zielfeldern und passendem Fortschritt freigegeben. Die frühere Option AssumeZeroForPortalWake bleibt unabhängig.
 
@@ -561,11 +557,11 @@ Das Plugin schreibt beim Start keine Nullwerte. Eine Einzel- oder Mehrfachvorsch
 
 Unter Achievements den Bereich „Legit Game Unlock“ öffnen. Für Portal 2 das Eingabefeld für die mitgelieferten Vergleichsdaten leer lassen. Alternativ für beliebige Spiele zwei bis fünf fremde öffentliche SteamID64 eingeben. Die lesende IPC-Route `POST Bots/{bot}/Games/{app}/Order` erwartet ein JSON-Array von Zeichenketten und X-ASFAM-Request 1. Sie ruft Profile über SteamKit2 ab. Vollständige Zeitstempel und übereinstimmende IDs sind erforderlich. Verdeckte Profile, lückenhafte Listen und durchgehend identische Zeitstempel liefern keine Empfehlung.
 
-Die Ansicht sortiert nach mittlerem Rang, dann nach maximalem Rang und API-ID. Gleichzeitige Freischaltungen teilen sich einen Rang. Dies ist eine Empfehlung ohne Garantie für Story- oder Koop-Voraussetzungen. Der nächste noch gesperrte Erfolg erhält eine eigene Vorschau. Unbekannte Zustände und fehlende Freigaben stoppen den Ablauf. Nach Bestätigung die Reihenfolge erneut anzeigen. Die Einzelaktion bleibt verfügbar. Für den Zeitplan ab 0.19.0 siehe oben. Rückdatierungen sind nicht möglich.
+Die Ansicht sortiert nach mittlerem Rang, dann nach maximalem Rang und API-ID. Gleichzeitige Freischaltungen teilen sich einen Rang. Dies ist eine Empfehlung ohne Garantie für Story- oder Koop-Voraussetzungen. Der nächste noch gesperrte Erfolg erhält eine eigene Vorschau. Unbekannte Zustände und fehlende Freigaben stoppen den Ablauf. Nach Bestätigung die Reihenfolge erneut anzeigen. Die Einzelaktion bleibt verfügbar. Rückdatierungen sind nicht möglich.
 
-[completionist.me](https://completionist.me/steam/app/620) lieferte die zwei Profilreferenzen. Für [Profil A](https://steamcommunity.com/profiles/76561199187837267/stats/Portal2/?tab=achievements) und [Profil B](https://steamcommunity.com/profiles/76561199528091136/stats/Portal2/?tab=achievements) wurden jeweils 51 eindeutige freigeschaltete IDs mit Zeitstempeln auf Steam Community ausgewertet. Das Plugin enthält nur Ränge, Achievement-IDs und ab 0.19.0 anonymisierte Zeitabstände.
+Für Portal 2 wurden zwei öffentliche Vergleichsprofile über [completionist.me](https://completionist.me/steam/app/620) ermittelt. Die mitgelieferten Daten enthalten Ränge, Achievement-IDs und anonymisierte Zeitabstände.
 
-## 0.17.1 – Achievement-Auswahl über HTTP
+## Achievement-Auswahl über HTTP
 
 Unter Achievements bis zu 100 freigegebene Einträge mit gleichem Status markieren, „Auswahl freischalten“ oder „Auswahl zurücksetzen“ wählen und die Vorschau prüfen. Erst „Jetzt ändern“ bestätigt den Vorgang. Eine Vorschau ist zwei Minuten gültig. Die Freigaben pro Spiel und die Prüfung der Steam-Rohwerte gelten weiterhin.
 
