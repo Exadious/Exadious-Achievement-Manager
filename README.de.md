@@ -11,11 +11,16 @@
   <p><strong><a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip">Plugin herunterladen (.zip)</a></strong> · <a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0">Versionshinweise</a></p>
 </div>
 
-## Funktionen
+![Dashboard mit Beispieldaten, Verteilung der Spiele und Aktivitäten der letzten sieben Tage](docs/dashboard-de.png)
 
-- **Bibliothek durchsuchen.** Finde Spiele, filtere Achievements nach Seltenheit und verfolge deinen Fortschritt in Diagrammen.
-- **Warteschlange planen.** Prüfe Änderungen vorab, plane mehrere Spiele und setze Aufträge nach einem ASF-Neustart fort.
-- **Aktivitäten prüfen.** Lies Benachrichtigungen, vergleiche Backups und exportiere den Verlauf als JSON.
+| Funktionen | Möglichkeiten |
+| --- | --- |
+| **Bibliothek** | Spiele live suchen, zwischen Kacheln und Liste wechseln und Favoriten markieren. |
+| **Achievements** | Nach Seltenheit filtern, Auswahlen als Profile speichern und Freischaltungen oder Rücksetzungen vorab prüfen. |
+| **Statistiken** | Werte beobachten, unterstützte Felder ändern und Fortschritt über 7 oder 30 Tage vergleichen. |
+| **Automatisierung** | Mehrere Spiele einreihen, pausieren und nach einem ASF-Neustart automatisch fortfahren. |
+| **Verlauf** | Meldungen lesen, bis zu 20 Backups je Bot und Konto vergleichen und den Verlauf als JSON exportieren. |
+| **Darstellung** | Aus 14 Themes und vier Sprachen wählen und die Startseite festlegen. |
 
 ## Schnellstart
 

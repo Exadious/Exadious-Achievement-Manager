@@ -11,11 +11,16 @@
   <p><strong><a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip">Télécharger le plugin (.zip)</a></strong> · <a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0">Notes de version</a></p>
 </div>
 
-## Fonctionnalités
+![Tableau de bord avec données fictives, répartition des jeux et activité sur sept jours](docs/dashboard-fr.png)
 
-- **Bibliothèque.** Recherchez des jeux, filtrez les succès par rareté et suivez votre progression sur les graphiques.
-- **File d’attente.** Vérifiez les modifications avant validation, planifiez plusieurs jeux et reprenez après un redémarrage d’ASF.
-- **Historique.** Consultez les notifications, comparez les sauvegardes et exportez l’historique au format JSON.
+| Fonctionnalités | Actions disponibles |
+| --- | --- |
+| **Bibliothèque** | Recherchez des jeux à mesure que vous tapez, passez des vignettes à la liste et ajoutez des favoris. |
+| **Succès** | Filtrez par rareté, enregistrez vos sélections dans des profils et vérifiez les changements avant de débloquer ou de réinitialiser des succès. |
+| **Statistiques** | Suivez les valeurs, modifiez les champs pris en charge et comparez votre progression sur 7 ou 30 jours. |
+| **Automatisation** | Ajoutez plusieurs jeux à la file, mettez-la en pause et reprenez automatiquement après un redémarrage d’ASF. |
+| **Historique** | Consultez les notifications, comparez jusqu’à 20 sauvegardes par bot et par compte et exportez l’historique en JSON. |
+| **Affichage** | Choisissez parmi 14 thèmes et quatre langues et définissez votre page d’accueil. |
 
 ## Démarrage rapide
 
