@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Product>Exadious Achievement Manager</Product>
+    <AssemblyTitle>Exadious Achievement Manager</AssemblyTitle>
+    <Company>Exadious</Company>
+    <Authors>Exadious</Authors>
+    <Description>Exadious Achievement Manager for ArchiSteamFarm</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Steam/PortalGaps.json" LogicalName="PortalGaps.json" />
+    <EmbeddedResource Include="Steam/PortalRanks.json" LogicalName="PortalRanks.json" />
+    <InternalsVisibleTo Include="Tests" />
+    <Content Include="www/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

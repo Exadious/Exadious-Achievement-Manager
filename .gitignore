@@ -1,0 +1,24 @@
+.sdk/
+.reference/
+.asf/
+.host/
+*.zip
+bin/
+obj/
+TestResults/
+.vs/
+Tests/node_modules/
+
+# Local deployments, account data and private previews
+/ASFAchievementManager-*/
+/config/
+/app_config/
+/app_logs/
+/app_plugins/
+/*-Vorschau*.md
+/Portal-2-Zeitplan*.md
+.env
+.env.*
+*.log
+*.pfx
+*.key

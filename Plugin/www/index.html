@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://cdn.cloudflare.steamstatic.com https://shared.akamai.steamstatic.com; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Exadious Achievement Manager</title>
+<link rel="icon" href="summit.svg">
+<link rel="stylesheet" href="ui.css?v=1.0.0">
+<link rel="stylesheet" href="themes.css?v=1.0.0">
+<script src="languages.js?v=1.0.0" defer></script>
+<script src="app.js?v=1.0.0" defer></script>
+</head>
+<body>
+<aside id="rail">
+<a href="#dashboard" class="brand"><span data-icon="cup"></span><b><small>Exadious</small> Achievement Manager</b></a>
+<button id="updateClient" hidden></button>
+<nav aria-label="Verwaltung" data-label="Verwaltung"></nav>
+<footer><span id="led"></span><span id="connection">Verbinde …</span><small id="version"></small></footer>
+</aside>
+<button id="shade" aria-label="Menü schließen" data-label="Menü schließen" hidden></button>
+<div id="frame">
+<header>
+<button id="menu" data-icon="menu" aria-label="Menü öffnen" data-label="Menü öffnen"></button>
+<div class="context"><span data-icon="bot"></span><select id="bot" aria-label="Aktiver Bot" data-label="Aktiver Bot"></select></div>
+<button id="game" title="Spiel wählen"><span id="cover" data-icon="games"></span><span id="title">Spiel wählen</span></button>
+<div class="tools"><button id="bell" data-label="Benachrichtigungen" aria-haspopup="dialog"><span data-icon="bell"></span><b hidden></b></button><button id="theme" data-icon="sun" aria-label="Farbschema umschalten" data-label="Farbschema umschalten"></button><button id="refresh" data-icon="refresh" aria-label="Neu laden" data-label="Neu laden"></button></div>
+</header>
+<main id="main" aria-live="polite"></main>
+</div>
+<dialog id="inbox" aria-labelledby="inboxTitle"></dialog>
+<dialog id="modal"><form id="form"><h2 id="question"></h2><p id="details"></p><input id="answer" autocomplete="off" aria-label="Eingabe" data-label="Eingabe"><div class="row end"><button type="button" id="cancel">Abbrechen</button><button class="primary" id="accept">Bestätigen</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Bitte JavaScript aktivieren.</noscript>
+</body></html>
+

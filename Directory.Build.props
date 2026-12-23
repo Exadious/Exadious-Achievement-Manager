@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Reference Include="SteamKit2" HintPath="$(MSBuildThisFileDirectory).host/SteamKit2.dll" Private="false" />
+    <Reference Include="protobuf-net.Core" HintPath="$(MSBuildThisFileDirectory).host/protobuf-net.Core.dll" Private="false" />
+    <Reference Include="ArchiSteamFarm" HintPath="$(MSBuildThisFileDirectory).host/ArchiSteamFarm.dll" Private="false" />
+  </ItemGroup>
+</Project>
