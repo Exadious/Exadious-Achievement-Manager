@@ -31,4 +31,4 @@
 > [!IMPORTANT]
 > Les modifications via SteamKit sont expérimentales et nécessitent une autorisation par jeu. HTTP transmet le mot de passe IPC en clair. Limitez l’accès aux appareils de confiance.
 
-[Guide en allemand](docs/Handbuch.md) · [Historique des versions](CHANGELOG.md) · [Feuille de route](ROADMAP.md)
+[Guide](docs/Manual.fr.md) · [Historique des versions](CHANGELOG.fr.md) · [Feuille de route](ROADMAP.md)

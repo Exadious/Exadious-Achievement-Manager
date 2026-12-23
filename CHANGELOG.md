@@ -1,116 +1,118 @@
 # Changelog · Exadious Achievement Manager
 
-[Zur Dokumentation](README.md) · [GitHub Releases](https://github.com/Exadious/Exadious-Achievement-Manager/releases)
+**English** · [Deutsch](CHANGELOG.de.md) · [Русский](CHANGELOG.ru.md) · [Français](CHANGELOG.fr.md)
 
-Die Einträge fassen die dokumentierten Änderungen in absteigender Versionsfolge zusammen. Frühere Entwicklungsstände sind hier auch dann aufgeführt, wenn es dafür kein eigenes GitHub-Release gibt.
+[README](README.md) · [Manual](docs/Manual.md) · [GitHub Releases](https://github.com/Exadious/Exadious-Achievement-Manager/releases)
+
+Earlier development builds may have no GitHub release.
 
 ## [1.0.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0)
 
-- Der neue Produktname **Exadious Achievement Manager** erscheint in ASF, IPC, Browser und Dashboard. DLL, Konfigurationsschlüssel, Datenpfad und Webadressen bleiben kompatibel.
-- Bei blockiertem Browserspeicher bleiben Einstellungen im Tab nutzbar. Ungültige Datumsformate und Seitengrößen fallen auf Standardwerte zurück.
-- Die vier Dashboard-Sprachen enthalten zusätzliche Meldungen für Neustart, Verbindungsabbruch und Speicherfehler. Ein automatischer Test prüft 391 Spracheinträge.
-- Die Dokumentation enthält jetzt Schnellstart, Update, Rückwechsel und Fehlersuche.
+- The new name appears in ASF, IPC, the browser and the dashboard. The DLL, settings key, data directory and URLs remain unchanged.
+- If browser storage is blocked, preferences work within the tab. Invalid date formats and page sizes revert to defaults.
+- Added restart, connection and storage messages in four languages. Automated checks cover 391 entries.
+- Documented setup, upgrades, rollback and troubleshooting.
 
 ## 0.32.0
 
-Startseite, Listenansicht, Diagrammzeitraum und Uhrzeit lassen sich pro Browser festlegen. Dazu kommen kompakte Abstände, reduzierte Bewegung und ein optionales Bergmotiv.
+Choose a start page, library view, chart period and clock per browser. Added compact spacing, reduced motion and an optional mountain background.
 
 ## 0.31.0
 
-Die Glocke zeigt die letzten 50 Automatikmeldungen mit Wichtigkeitsfilter und lokalem Lesestand.
+The bell shows the last 50 automation events with a priority filter and local read status.
 
 ## 0.30.0
 
-Mehrere Spiele lassen sich pro Bot einreihen, verschieben und entfernen. Der nächste Auftrag beginnt nach dem Abschluss des vorherigen Spiels.
+Queue, reorder or remove games per bot. The next game starts after the previous one finishes.
 
 ## 0.29.0
 
-Backup-Prüfung, Filter, verknüpfte Verlaufseinträge und JSON-Downloads ergänzt.
+Added backup checks, filters, linked history entries and JSON downloads.
 
 ## 0.28.0
 
-Dashboard um Bibliotheksstatistiken, Fortschrittsring und Diagramme für 7 oder 30 Tage erweitert.
+Added library statistics, a progress ring and 7- or 30-day charts.
 
 ## 0.27.0
 
-Achievement-Details, globale Freischaltquoten und Filter für Seltenheit, Sichtbarkeit und DLC ergänzt.
+Added achievement details, global unlock rates and rarity, visibility and DLC filters.
 
 ## 0.26.0
 
-Spielebibliothek mit responsiven Kacheln und gespeicherter Listenansicht eingeführt. Die Warteschlange behält ihre Scrollposition beim Schrittwechsel.
+Added responsive tiles and a saved list view. The queue retains its scroll position between steps.
 
 ## 0.25.0
 
-Eigene Automatisierungsseite mit Countdown, manueller Pause und bestätigter Fortsetzung eingeführt.
+Added an automation page with a countdown, manual pause and confirmed resume.
 
 ## 0.24.0
 
-Restzeitsicherung alle 30 Sekunden, Wiederverbindung zum Dashboard und begrenzte Wiederholungen bei Lesefehlern ergänzt.
+Save remaining time every 30 seconds, reconnect the dashboard and limit retries on read failures.
 
 ## 0.23.0
 
-Sicherungen lassen sich manuell löschen. Die Aufbewahrung ist auf 20 Sicherungen je Bot und Steam-Konto begrenzt.
+Allow manual deletion and retain 20 backups per bot and account.
 
 ## 0.22.0
 
-Live-Suche, Spielebilder in der Kopfzeile, vier Sprachen und 14 Farbpaletten eingeführt.
+Added live search, header artwork, four languages and 14 themes.
 
 ## 0.21.0
 
-Die Warteschlange zeigt einzelne Achievements, Abstände und frühestmögliche Freischaltzeiten.
+Show each queued achievement, delay and earliest unlock time.
 
 ## 0.20.0
 
-Gespeicherte Zeitpläne werden nach Scheduler-Pausen und ASF-Neustarts nach einer Steam-Prüfung fortgesetzt.
+Resume saved schedules after scheduler pauses or ASF restarts following a Steam check.
 
 ## 0.19.0
 
-Automatische Zeitpläne mit Vorschau und zeitlichen Abständen aus Vergleichsprofilen eingeführt.
+Added automatic schedules with previews and intervals derived from comparison profiles.
 
 ## 0.18.0
 
-Legit Game Unlock ermittelt eine Reihenfolge aus Vergleichsprofilen. Optionale Initialisierung weiterer fehlender Portal-2-Bitfelder ergänzt.
+Legit Game Unlock ranks achievements using comparison profiles. Added optional initialization of additional missing Portal 2 bitfields.
 
 ## 0.17.1
 
-Ausgewählte Achievements lassen sich über HTTP nach Vorschau und Bestätigung ändern. HTTP überträgt die Zugangsdaten unverschlüsselt.
+Change selected achievements over HTTP after preview and confirmation. HTTP sends credentials in plain text.
 
 ## 0.16.0
 
-Alternative Statistikabfrage und konfigurierbare Nullinitialisierung für Portal 2 eingeführt.
+Added an alternative stats query and configurable zero initialization for Portal 2.
 
 ## 0.15.0
 
-CRC-Gegenprobe und Erkennung von HTTPS hinter einem Reverse Proxy ergänzt.
+Added CRC cross-checks and HTTPS detection behind a reverse proxy.
 
 ## 0.14.0
 
-Schutzprüfung für das unbelegte Bit 0 im Portal-2-Schema angepasst.
+Adjusted safeguards for unassigned bit 0 in the Portal 2 schema.
 
 ## 0.13.0
 
-Experimentelle Erstfreischaltung von „Weckruf“ über die ASF-Bot-Sitzung eingeführt.
+Experimental first unlock of Wake Up Call through the ASF bot session.
 
 ## 0.12.0
 
-Schreibfreie Vorschau für „Weckruf“ ergänzt.
+Read-only preview for Wake Up Call.
 
 ## 0.11.0
 
-Lokale Startwertvorschau für leere Statistikdatensätze hinzugefügt.
+Local preview of initial values for empty stats.
 
 ## 0.10.0
 
-SteamKit2-Diagnose und Prüfung der Schreibfreigaben hinzugefügt.
+SteamKit2 diagnostics and write permission checks.
 
 ## 0.9.0
 
-Zusätzliche Abfrage für unvollständige Statistikantworten eingeführt.
+Additional query for incomplete stats responses.
 
 ## 0.8.0
 
-Spielebilder und eine differenzierte Anzeige fehlender Nutzerdaten ergänzt.
+Game artwork and clearer reporting of missing player data.
 
 ## 0.2.0
 
-Lesebefehle für die Spielebibliothek, Suche, Achievements und Statistiken eingeführt.
+Read commands for library, search, achievements and stats.

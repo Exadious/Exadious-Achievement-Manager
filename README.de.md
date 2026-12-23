@@ -31,4 +31,4 @@
 > [!IMPORTANT]
 > SteamKit-Schreibzugriffe sind experimentell und erfordern eine Freigabe je Spiel. HTTP überträgt dein IPC-Passwort im Klartext. Beschränke den Zugriff auf vertrauenswürdige Geräte.
 
-[Handbuch](docs/Handbuch.md) · [Änderungsverlauf](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+[Handbuch](docs/Handbuch.md) · [Änderungsverlauf](CHANGELOG.de.md) · [Roadmap](ROADMAP.md)

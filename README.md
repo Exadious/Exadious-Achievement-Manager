@@ -31,4 +31,4 @@
 > [!IMPORTANT]
 > SteamKit writes are experimental and require explicit permission for each game. HTTP sends your IPC password in plain text. Restrict access to trusted devices.
 
-[Full guide (German)](docs/Handbuch.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+[Manual](docs/Manual.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)

@@ -1,6 +1,8 @@
 # Exadious Achievement Manager · Handbuch
 
-[Zur deutschen Startseite](../README.de.md) · [English](../README.md)
+[English](Manual.md) · **Deutsch** · [Русский](Manual.ru.md) · [Français](Manual.fr.md)
+
+[README](../README.de.md) · [Änderungsverlauf](../CHANGELOG.de.md) · [ZIP 1.0.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip)
 
 ## Überblick
 
@@ -14,7 +16,7 @@ Im Dashboard kannst du deine Bibliothek durchsuchen, seltene Achievements finden
 | Fortschritt und Seltenheit | Pause und Wiederaufnahme | Profile und Benachrichtigungen |
 
 > [!IMPORTANT]
-> [Plugin-ZIP für 1.0.0 herunterladen](https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip) · [Changelog](../CHANGELOG.md) · [Aus dem Quellcode bauen](#build-mit-powershell)
+> [Plugin-ZIP für 1.0.0 herunterladen](https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip) · [Changelog](../CHANGELOG.de.md) · [Aus dem Quellcode bauen](#build-mit-powershell)
 
 ## Schnellstart
 
@@ -79,7 +81,7 @@ Für einen reinen Lesebetrieb gegenüber Steam die App-Liste leer lassen und kei
 
 ## Ausführliche Funktionsreferenz
 
-Die [Versionshistorie](../CHANGELOG.md) beschreibt die Änderungen je Release.
+Die [Versionshistorie](../CHANGELOG.de.md) beschreibt die Änderungen je Release.
 
 ### Persönliche Einstellungen
 
@@ -264,9 +266,9 @@ Im ASF-Arbeitsverzeichnis liegt `config/ASFAchievementManager/<SteamID64>/<SHA25
 * Für Einzelimporte eine vertrauenswürdige exportierte Backup-JSON als `import.json` im passenden Botordner ablegen. Import und Wiederherstellung sind getrennt. Formatversion, Bot, SteamID und Spielumfang werden geprüft. Die Dateien sind nicht signiert.
 * Für eine vollständige Wiederherstellung ASF beenden, den bisherigen Botordner separat sichern und ein eigenes geprüftes ZIP in einen leeren passenden Botordner entpacken. ASF wieder starten. Exporte und vorherige ZIPs sind nicht Teil des Archivs.
 * Die Koordination gilt innerhalb eines ASF-Prozesses. Keine parallelen ASF-Instanzen mit demselben Datenordner verwenden. Pro Konto laufen Aktionen nacheinander. JSON-Dateien werden über temporäre Dateien im selben Ordner ersetzt. Bei einem Abbruch zwischen Backup und Index-Update kann eine nicht gelistete Sicherung verbleiben.
-* Das Limit beträgt 32 MiB je JSON-Datei, einschließlich Zustand und Historie. Es gibt keine automatische Löschung. Speicherverbrauch und Größe von state.json überwachen. Bei beschädigter Datei oder vollem Datenträger kann auch die Fehlerprotokollierung ausfallen.
+* Das Limit beträgt 32 MiB je JSON-Datei, einschließlich Zustand und Historie. Exportierte Dateien und ZIP-Archive separat verwalten. Speicherverbrauch und Größe von state.json überwachen. Bei beschädigter Datei oder vollem Datenträger kann auch die Fehlerprotokollierung ausfallen.
 
-Im Standardbetrieb bleibt Steam schreibgeschützt. Der optionale SteamKit-Modus und der separate Publisher-Betrieb sind unten beschrieben. Ein Live-Test mit einem angemeldeten Konto steht noch aus.
+Im Standardbetrieb bleibt Steam schreibgeschützt. Der optionale SteamKit-Modus und der separate Publisher-Betrieb sind unten beschrieben.
 
 ## Befehle und ASF-IPC
 
