@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed class JsonStorage(string folder) {
     private const int Limit = 32 * 1024 * 1024;

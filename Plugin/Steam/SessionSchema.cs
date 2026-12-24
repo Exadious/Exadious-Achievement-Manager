@@ -2,7 +2,7 @@ using System.Globalization;
 using SteamKit2;
 using SteamKit2.Internal;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 // Normal writes require a current raw value. FirstUnlock is restricted to Portal 2.
 internal sealed partial class SessionSchema(uint app, uint crc) {

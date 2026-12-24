@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using ArchiSteamFarm.Core;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 // Only for an operator-controlled publisher server. No secret is part of an IPC DTO.
 internal sealed record Grant(uint App, string Bot, string SteamId64, string[] Achievements,

@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="Plugin/ASFAchievementManager.csproj" />
+  <Project Path="Plugin/EXAAchievementManager.csproj" />
   <Project Path="Tests/Tests.csproj" />
 </Solution>

@@ -11,6 +11,7 @@ Tests/node_modules/
 
 # Local deployments, account data and private previews
 /ASFAchievementManager-*/
+/EXAAchievementManager-*/
 /config/
 /app_config/
 /app_logs/

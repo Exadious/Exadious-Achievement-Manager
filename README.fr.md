@@ -4,11 +4,11 @@
   <hr width="85%">
   <p>Gérez les succès et les statistiques Steam de vos bots ArchiSteamFarm.</p>
   <p>
-    <img alt="v1.0.0" src="https://img.shields.io/badge/v-1.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
+    <img alt="v1.1.0" src="https://img.shields.io/badge/v-1.1.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
     <img alt="ASF 7.0.0.12" src="https://img.shields.io/badge/ASF-7.0.0.12-242122?style=for-the-badge&amp;labelColor=B81721">
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
-  <p><strong><a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip">Télécharger le plugin (.zip)</a></strong> · <a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0">Notes de version</a></p>
+  <p><strong><a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.1.0/Exadious-Achievement-Manager-1.1.0.zip">1.1.0 · Télécharger le plugin (.zip)</a></strong> · <a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.1.0">Notes de version</a></p>
   <p><a href="docs/Manual.fr.md">Guide</a> · <a href="CHANGELOG.fr.md">Historique des versions</a> · <a href="ROADMAP.md">Feuille de route</a></p>
   <p><a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a> · <strong>Français</strong></p>
 </div>
@@ -39,9 +39,11 @@ Exadious Achievement Manager réunit les bibliothèques Steam de vos bots ArchiS
 
 Conçu pour ArchiSteamFarm 7.0.0.12 (.NET 11). Le tableau de bord utilise ASF IPC.
 
-1. Téléchargez le fichier ZIP du plugin ci-dessus. Arrêtez ASF et sauvegardez votre installation actuelle.
-2. Décompressez l’archive dans `plugins/ASFAchievementManager/`. Le fichier `ASFAchievementManager.dll` et le dossier `www/` doivent être au même niveau.
-3. Démarrez ASF avec IPC activé. Ouvrez le **tableau de bord** (`/ASFAchievementManager/`) et sélectionnez un bot en ligne.
+> [Migration vers EXAAchievementManager](docs/Manual.fr.md#migration-vers-exaachievementmanager)
+
+1. Arrêtez ASF et sauvegardez le plugin et le dossier config. [Compiler la version 1.1.0](docs/Manual.fr.md#compilation-avec-powershell).
+2. Retirez l’ancien plugin du chemin de recherche. Ne chargez jamais les deux DLL. Extrayez le nouveau ZIP pour obtenir ces chemins — `plugins/EXAAchievementManager/EXAAchievementManager.dll`, `plugins/EXAAchievementManager/www/index.html`.
+3. Démarrez ASF avec IPC activé. Ouvrez le **tableau de bord** (`/EXAAchievementManager/`) et sélectionnez un bot en ligne.
 
 ## Vérifier un premier jeu
 

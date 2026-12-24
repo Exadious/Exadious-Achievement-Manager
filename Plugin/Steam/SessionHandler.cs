@@ -4,9 +4,9 @@ using ArchiSteamFarm.Steam;
 using SteamKit2;
 using SteamKit2.Internal;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
-public sealed partial class ASFAchievementManager : IBotSteamClient {
+public sealed partial class EXAAchievementManager : IBotSteamClient {
     internal bool SessionEnabled => Config.Enabled && Config.SteamKitApps is { Length: > 0 }
         && ASF.GlobalConfig is { } config && (!config.IPC || !string.IsNullOrWhiteSpace(config.IPCPassword));
 
@@ -31,7 +31,7 @@ public sealed partial class ASFAchievementManager : IBotSteamClient {
         var reader = new SteamReader(bot,Config.AssumeZeroForPortalWake,Config.AssumeZeroForPortalMissingBlocks);
         ISessionStore? session = SessionEnabled ? new SessionStore(reader, bot,
             app => SessionEnabled && Config.SteamKitApps!.Contains(app)) : null;
-        return new Library(reader, bot.BotName, Path.Combine(ArchiSteamFarm.SharedInfo.ConfigDirectory, StorageId),
+        return new Library(reader, bot.BotName, Path.Combine(ArchiSteamFarm.SharedInfo.ConfigDirectory, dataFolder),
             Writer, session: session) { AutomaticLog=warn };
     }
 }

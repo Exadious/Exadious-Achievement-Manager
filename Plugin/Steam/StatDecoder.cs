@@ -2,7 +2,7 @@ using SteamKit2;
 using SteamKit2.Internal;
 using System.Globalization;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal static class StatDecoder {
     internal static Dictionary<uint, KeyValue> Fields(CPlayer_GetUserStats_Response data, uint app) {

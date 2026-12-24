@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed record UnlockStep(string Api,string Name,int Seconds,string? Icon=null);
 internal sealed record FinishedStep(string Api,string Name,string? Icon,DateTimeOffset CheckedAt,bool AlreadyUnlocked);

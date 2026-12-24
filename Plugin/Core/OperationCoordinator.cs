@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed class OperationCoordinator {
     // All games share the account journal. A bot-wide restore must exclude every game operation.

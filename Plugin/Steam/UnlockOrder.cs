@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed record UnlockRank(string Api, double Mean, int Earliest, int Latest);
 internal sealed record Comparison(int Count, UnlockRank[] Order, int[] Seconds);

@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed record JournalOptions(int Days=0,string? Scope=null,string? Kind=null,string? Inspect=null);
 internal sealed record JournalStats(int Stored,int Errors,int Steam,int PendingCleanup,int Limit);

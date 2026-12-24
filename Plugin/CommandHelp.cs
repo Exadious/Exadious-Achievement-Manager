@@ -1,4 +1,4 @@
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal static class CommandHelp {
     internal static string Get(string[] args) {

@@ -2,11 +2,11 @@
 
 [English](Manual.md) · [Deutsch](Handbuch.md) · [Русский](Manual.ru.md) · **Français**
 
-[README](../README.fr.md) · [Historique des versions](../CHANGELOG.fr.md) · [ZIP 1.0.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip)
+[README](../README.fr.md) · [Historique des versions](../CHANGELOG.fr.md) · [ZIP 1.1.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.1.0/Exadious-Achievement-Manager-1.1.0.zip)
 
 ## Présentation
 
-La **version 1.0.0** pour ArchiSteamFarm 7.0.0.12 et .NET 11 gère les jeux, succès et statistiques des bots ASF via un tableau de bord, des commandes et une interface IPC.
+La **version 1.1.0** pour ArchiSteamFarm 7.0.0.12 et .NET 11 gère les jeux, succès et statistiques des bots ASF via un tableau de bord, des commandes et une interface IPC.
 
 Parcourez la bibliothèque, repérez les succès rares et vérifiez les changements avant validation. Les plans s’exécutent dans ASF même après fermeture du navigateur.
 
@@ -16,14 +16,16 @@ Parcourez la bibliothèque, repérez les succès rares et vérifiez les changeme
 | Progression et rareté | Pause et reprise | Profils et notifications |
 
 > [!IMPORTANT]
-> [Télécharger le ZIP 1.0.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip) · [Historique des versions](../CHANGELOG.fr.md) · [Compiler les sources](#compilation-avec-powershell)
+> [Télécharger le ZIP 1.1.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.1.0/Exadious-Achievement-Manager-1.1.0.zip) · [Historique des versions](../CHANGELOG.fr.md) · [Compiler les sources](#compilation-avec-powershell)
+>
+> [Migration vers EXAAchievementManager](#migration-vers-exaachievementmanager)
 
 ## Démarrage rapide
 
-1. Avant la mise à jour, arrêtez ASF et sauvegardez le dossier du plugin et tout le dossier `config/ASFAchievementManager` en dehors de `plugins`.
-2. Extrayez `Exadious-Achievement-Manager-1.0.0.zip` dans un sous-dossier dédié de `plugins` avec la DLL à côté de `www`. Retirez les anciennes copies du chemin de recherche. Laissez configuration, fichiers des bots et plans en place.
-3. Démarrez ASF et cherchez `Exadious Achievement Manager 1.0.0.0 loaded` dans le journal. Vérifiez aussi avec `!ach version`.
-4. Avec IPC activé, ouvrez le [tableau de bord](http://localhost:1242/ASFAchievementManager/) sur la machine ASF. Pour Docker ou un NAS, utilisez l’hôte et le port IPC publiés. Saisissez le mot de passe IPC si nécessaire.
+1. Avant la mise à jour, arrêtez ASF et sauvegardez le dossier du plugin et tout le dossier `config/` en dehors de `plugins`.
+2. Extrayez `Exadious-Achievement-Manager-1.1.0.zip` dans un sous-dossier dédié de `plugins` avec la DLL à côté de `www`. Retirez les anciennes copies du chemin de recherche. Laissez configuration, fichiers des bots et plans en place.
+3. Démarrez ASF et cherchez `Exadious Achievement Manager 1.1.0.0 loaded` dans le journal. Vérifiez aussi avec `!ach version`.
+4. Avec IPC activé, ouvrez le [tableau de bord](http://localhost:1242/EXAAchievementManager/) sur la machine ASF. Pour Docker ou un NAS, utilisez l’hôte et le port IPC publiés. Saisissez le mot de passe IPC si nécessaire.
 5. Sélectionnez un bot connecté. Dans **Jeux**, recherchez un titre ou un App ID, ouvrez le jeu et consultez **Succès** et **Statistiques**. Ces étapes ne déclenchent aucune écriture Steam. Les plans approuvés peuvent reprendre à la connexion.
 
 ## Nom et compatibilité
@@ -32,17 +34,29 @@ La gamme suit le modèle **Exadious + fonction**. **Exadious Achievement Manager
 
 | Identifiant | Rôle |
 | --- | --- |
-| `ASFAchievementManager.dll` | Assembly et identifiant de chargement existants |
-| `ASFAchievementManager` | Clé ASF.json et dossier de données sous config |
-| `/ASFAchievementManager/` | Adresse compatible avec les favoris existants |
-| `/Api/ASFAchievementManager` | Base IPC des clients existants |
+| `EXAAchievementManager.dll` | DLL · 1.1.0 |
+| `EXAAchievementManager` | Clé ASF.json et dossier de données sous config |
+| `/EXAAchievementManager/` | Dashboard · 1.1.0 |
+| `/Api/EXAAchievementManager` | IPC · 1.1.0 |
 | `ach`, `X-ASFAM-Request`, `ASFAM_PUBLISHER_POLICY` | Commandes, en-tête de requête et configuration facultative de l’éditeur |
 
-Aucune migration depuis 0.32.0. Conservez les noms des bots car ils déterminent les chemins de stockage. Pour revenir en arrière, arrêtez ASF et réinstallez la version précédente. Vérifiez Steam avant de restaurer un ancien plan. Les sauvegardes locales n’annulent pas les modifications Steam.
+## Migration vers EXAAchievementManager
 
-## Configuration de la version 1.0.0
+> [!IMPORTANT]
+> L’ancienne clé et l’ancien dossier restent reconnus indépendamment. Si les deux clés ou les deux dossiers existent, le plugin se désactive. Identifiez la copie à jour avant de continuer.
 
-Les cinq options figurent dans `ASFAchievementManager` du fichier ASF.json global. Sans cette section, les valeurs par défaut s’appliquent. Clés inconnues, types incorrects et App ID invalides ou en double désactivent la section et le plugin.
+1. Arrêtez ASF. Sauvegardez tout le dossier config et l’ancien plugin hors de l’installation ASF. Conservez les noms des bots.
+2. Retirez l’ancien plugin du chemin de recherche. Ne chargez jamais les deux DLL. Extrayez le nouveau ZIP pour obtenir ces chemins — `plugins/EXAAchievementManager/EXAAchievementManager.dll`, `plugins/EXAAchievementManager/www/index.html`.
+3. Si présent, renommez tout le dossier de données avec les sauvegardes, l’historique et la file — `config/ASFAchievementManager/` → `config/EXAAchievementManager/`.
+4. Dans `config/ASF.json`, renommez uniquement la clé existante. Conservez les valeurs et autorisations. `"ASFAchievementManager"` → `"EXAAchievementManager"`.
+5. Mettez à jour les favoris, les règles du proxy et les clients API — `/EXAAchievementManager/`, `/Api/EXAAchievementManager`.
+6. Redémarrez ASF, rechargez la page et vérifiez `!ach version`, les sauvegardes et la file. Les tâches confirmées peuvent reprendre à la connexion du bot.
+
+Avant tout retour en arrière, rétablissez les anciens noms. Conservez les noms des bots car ils déterminent les chemins de stockage. Pour revenir en arrière, arrêtez ASF et réinstallez la version précédente. Vérifiez Steam avant de restaurer un ancien plan. Les sauvegardes locales n’annulent pas les modifications Steam.
+
+## Configuration de la version 1.1.0
+
+Les cinq options figurent dans `EXAAchievementManager` du fichier ASF.json global. Sans cette section, les valeurs par défaut s’appliquent. Clés inconnues, types incorrects et App ID invalides ou en double désactivent la section et le plugin.
 
 | Option | Par défaut | Effet |
 | --- | --- | --- |
@@ -72,7 +86,7 @@ Pour lire Steam sans écrire, laissez la liste vide et omettez la politique édi
 
 ## Exploitation et dépannage
 
-- **Redémarrage ou pause planifiée.** Montez `config/ASFAchievementManager/automatic` sur un volume persistant accessible en écriture. Le temps restant est enregistré toutes les 30 secondes pendant l’attente. Steam est vérifié à la connexion. Après une pause manuelle, cliquez sur **Reprendre**. **Arrêter** termine la tâche.
+- **Redémarrage ou pause planifiée.** Montez `config/EXAAchievementManager/automatic` sur un volume persistant accessible en écriture. Le temps restant est enregistré toutes les 30 secondes pendant l’attente. Steam est vérifié à la connexion. Après une pause manuelle, cliquez sur **Reprendre**. **Arrêter** termine la tâche.
 - **Vérifier la reprise.** Comparez bot, App ID, étapes confirmées et prochain succès. Vérifiez les avis d’interruption et de reprise sous la cloche puis le décompte. Le navigateur peut être fermé.
 - **Écriture incertaine.** Vérifiez Steam, l’historique et la sauvegarde avant tout nouvel essai. Une valeur inconnue ne vaut pas nécessairement zéro.
 - **IPC déconnecté ou version incorrecte.** Vérifiez journal ASF, port, chemin, mot de passe et installations en double. Rechargez et reconnectez-vous après mise à jour. Les liens directs priment sur la page d’accueil.
@@ -165,14 +179,14 @@ Get-ASF.ps1 vérifie la somme SHA-256 de la distribution générique officielle 
 
 ## Installation
 
-1. Arrêtez ASF et créez `plugins/ASFAchievementManager` dans son répertoire.
-2. Depuis `Plugin/bin/Release/net11.0/`, copiez-y `ASFAchievementManager.dll` et tout le dossier `www` ou extrayez le ZIP directement dans `plugins/ASFAchievementManager/`.
+1. Arrêtez ASF et créez `plugins/EXAAchievementManager` dans son répertoire.
+2. Depuis `Plugin/bin/Release/net11.0/`, copiez-y `EXAAchievementManager.dll` et tout le dossier `www` ou extrayez le ZIP directement dans `plugins/EXAAchievementManager/`.
 3. Si nécessaire, fusionnez la section suivante avec `config/ASF.json` en conservant les autres paramètres.
 4. Démarrez ASF et recherchez `Exadious Achievement Manager` dans le journal. Si la journalisation est active, chaque bot chargé est identifié par son nom.
 
 ```json
 {
-  "ASFAchievementManager": {
+  "EXAAchievementManager": {
     "Enabled": true,
     "LogBotEvents": true
   }
@@ -261,7 +275,7 @@ Les ID comportent 32 caractères hexadécimaux sans tirets. Ajoutez `--page 2` a
 
 ### Stockage et récupération
 
-Dans le dossier de travail ASF, `config/ASFAchievementManager/<SteamID64>/<SHA256-des-Botnamens>/` contient `state.json` avec nom du bot, SteamID, champs locaux, index des sauvegardes et historique. Renommer un bot change son chemin. Limitez l’accès aux données de compte en clair.
+Dans le dossier de travail ASF, `config/EXAAchievementManager/<SteamID64>/<SHA256-des-Botnamens>/` contient `state.json` avec nom du bot, SteamID, champs locaux, index des sauvegardes et historique. Renommer un bot change son chemin. Limitez l’accès aux données de compte en clair.
 
 * Placez une sauvegarde JSON exportée fiable sous `import.json` dans le dossier du bot. Import et restauration sont distincts. Version, bot, SteamID et portée du jeu sont vérifiés. Les fichiers ne sont pas signés.
 * Pour tout récupérer, arrêtez ASF, sauvegardez le dossier du bot séparément, extrayez un ZIP vérifié dans son dossier vide et redémarrez. Les exports et anciens ZIP sont exclus.
@@ -280,7 +294,7 @@ Steam est en lecture seule par défaut. Les modes facultatifs SteamKit et édite
 
 Activez IPC dans ASF.json et définissez un IPCPassword robuste en production. Voir [ASF IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC) pour les adresses d’écoute et l’authentification. Le contrôleur suit les règles ASF. Sans mot de passe, ASF autorise notamment la boucle locale. IPC donne un accès administratif à tous les bots sans autre connexion Steam ni rôles supplémentaires.
 
-Base `/Api/ASFAchievementManager`. Envoyez l’en-tête `Authentication` si un mot de passe est défini. La réponse contient `Success`, `Message` et en cas de succès `Result`. SteamID64 est une chaîne ou null. OpenAPI figure sous `/swagger/ASF/swagger.json`. Encodez le nom du bot en un seul segment URL.
+Base `/Api/EXAAchievementManager`. Envoyez l’en-tête `Authentication` si un mot de passe est défini. La réponse contient `Success`, `Message` et en cas de succès `Result`. SteamID64 est une chaîne ou null. OpenAPI figure sous `/swagger/ASF/swagger.json`. Encodez le nom du bot en un seul segment URL.
 
 | Chemin GET relatif | Contenu |
 | --- | --- |
@@ -297,7 +311,7 @@ Listes par bot avec `page=1&size=25`, maximum 100 résultats. La réponse contie
 
 ### Actions locales
 
-`POST /Api/ASFAchievementManager/Bots/{bot}/Operations/{actionName}` attend du JSON et `X-ASFAM-Request: 1` pour signaler une requête intentionnelle. ASF assure l’authentification. Exemple favorite pour le jeu 620 avec le SteamID64 du bot choisi dans /Bots.
+`POST /Api/EXAAchievementManager/Bots/{bot}/Operations/{actionName}` attend du JSON et `X-ASFAM-Request: 1` pour signaler une requête intentionnelle. ASF assure l’authentification. Exemple favorite pour le jeu 620 avec le SteamID64 du bot choisi dans /Bots.
 
 ```json
 {"SteamId64":"76561198000000000","Arguments":["620","on"],"Confirm":false}
@@ -316,7 +330,7 @@ Après compilation Release, lancez `.\Tests\Test-Ipc.ps1 -Dotnet .\.sdk\dotnet.e
 
 ## Interface web
 
-Après redémarrage avec IPC actif, ouvrez [Exadious Achievement Manager](http://localhost:1242/ASFAchievementManager/) et adaptez le port ou PathBase. IWebInterface sert www sans serveur séparé. Base API /Api/ASFAchievementManager. Sur mobile, menu en haut à gauche.
+Après redémarrage avec IPC actif, ouvrez [Exadious Achievement Manager](http://localhost:1242/EXAAchievementManager/) et adaptez le port ou PathBase. IWebInterface sert www sans serveur séparé. Base API /Api/EXAAchievementManager. Sur mobile, menu en haut à gauche.
 
 1. Saisissez le mot de passe IPC si demandé. Il reste en mémoire dans l’onglet jusqu’au rechargement. Fichiers statiques publics, données et actions protégées par ASF. Utilisez HTTPS à distance.
 2. Choisissez un compte connecté dans Bots puis un jeu dans Jeux. Le titre en haut ramène à la bibliothèque. Changer de compte efface jeu et sélection.
@@ -340,7 +354,7 @@ Désactivé par défaut. Complétez la section existante de config/ASF.json. L�
 
 ```json
 {
-  "ASFAchievementManager": {
+  "EXAAchievementManager": {
     "Enabled": true,
     "SteamKitApps": [620]
   }
@@ -396,7 +410,7 @@ Commandes Steam réservées au propriétaire ASF. Syntaxe via `!ach help steam`.
 
 Sélectionnez les succès ou saisissez les statistiques sur la page courante du navigateur. Limite de 100 succès ou 50 statistiques par opération. Chaque entrée doit être admissible. Une cible déjà atteinte invalide la sélection.
 
-Sous `/Api/ASFAchievementManager/Bots/{bot}/Games/{app}` utilisez `GET Permissions` et `POST Steam/{operation}`. unlock, reset et setstat reçoivent SteamId64 et Arguments, tableau de chaînes au format commande sans AppID. La réponse contient Message et Ticket. Pour confirm, Arguments contient uniquement ce ticket et Confirm vaut true.
+Sous `/Api/EXAAchievementManager/Bots/{bot}/Games/{app}` utilisez `GET Permissions` et `POST Steam/{operation}`. unlock, reset et setstat reçoivent SteamId64 et Arguments, tableau de chaînes au format commande sans AppID. La réponse contient Message et Ticket. Pour confirm, Arguments contient uniquement ce ticket et Confirm vaut true.
 
 Seul le dernier aperçu par bot vaut deux minutes, lié au bot, compte, canal et jeu. Avant écriture, les données actualisées sont comparées à l’aperçu puis sauvegardées avec une entrée en attente dans l’historique. Le bot relit ensuite sans cache. Confirmation tardive ou absente signalée comme erreur. Des changements partiels sont possibles. Vérifiez d’abord l’état réel. Ni nouvel essai automatique ni annulation Steam. Undo et Restore restent locaux.
 
@@ -410,7 +424,7 @@ Cette option de la section existante d’ASF.json est désactivée par défaut. 
 
 ```json
 {
-  "ASFAchievementManager": {
+  "EXAAchievementManager": {
     "SteamKitApps": [620],
     "AssumeZeroForPortalWake": false
   }
@@ -431,7 +445,7 @@ Après deux réponses identiques et vides de Portal 2, Statistiques répète une
 2. Dirigez NPM vers ASF. Dans un réseau Docker dédié, utilisez le nom du service ASF et le port HTTP interne 1242. Isolez le serveur sur un réseau protégé. Activez Websockets, sélectionnez le certificat, activez Force SSL et conservez le mot de passe IPC.
 3. Le [guide ASF IPC](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/IPC) décrit Kestrel.KnownNetworks dans IPC.config. Vérifiez le réseau avant application. Ajoutez uniquement l’adresse source fixe réelle du proxy dédié en /32 ou /128. Ne faites confiance ni à une adresse NAT partagée ni à un sous-réseau Docker ou LAN entier.
 4. NGINX doit définir correctement Host, X-Forwarded-For et X-Forwarded-Proto. Au point de terminaison TLS, utilisez le protocole réel de connexion sans tenir compte des indications du client. Avec une configuration NGINX personnalisée, vérifiez les directives effectives du bloc location du proxy.
-5. Ouvrez les paramètres en HTTPS sous /ASFAchievementManager/. « ASF détecte HTTPS » confirme la détection serveur. Pour imposer HTTPS, bloquez HTTP direct sur le réseau ou le proxy. Protégez aussi les commandes ASF et les autres routes IPC par des règles réseau.
+5. Ouvrez les paramètres en HTTPS sous /EXAAchievementManager/. « ASF détecte HTTPS » confirme la détection serveur. Pour imposer HTTPS, bloquez HTTP direct sur le réseau ou le proxy. Protégez aussi les commandes ASF et les autres routes IPC par des règles réseau.
 
 ### Portal 2 et bit 0
 
@@ -508,7 +522,7 @@ Sur le tableau de bord et dans Succès, dépliez la file des étapes en attente 
 
 ### Reprise automatique
 
-Les plannings confirmés sont enregistrés par bot sous `config/ASFAchievementManager/automatic/`. Montez ce répertoire durablement dans le conteneur et protégez-le des écritures non autorisées. Replanifiez et confirmez une fois les tâches 0.19.0.
+Les plannings confirmés sont enregistrés par bot sous `config/EXAAchievementManager/automatic/`. Montez ce répertoire durablement dans le conteneur et protégez-le des écritures non autorisées. Replanifiez et confirmez une fois les tâches 0.19.0.
 
 Un arrêt par le planificateur ou une déconnexion suspend la tâche. Après reconnexion du même bot avec le même SteamID seulement, le plugin vérifie états et droits et ignore les succès déjà obtenus. Champs de bits absents, états inconnus ou nouveaux succès verrouillés hors planning restant arrêtent le traitement. Le planificateur démarre le bot.
 
@@ -532,7 +546,7 @@ IPC utilise POST Bots/{bot}/Games/{app}/Automatic/{actionName} avec Authenticati
 | resume, stopQueue | Liste vide | true |
 | earlier, later, remove | AppID du jeu en attente sous forme de chaîne | true |
 
-`stopQueue` arrête aussi les jeux en attente. Pour consulter uniquement l’état de l’application 620, envoyez à `/Api/ASFAchievementManager/Bots/{bot}/Games/620/Automatic/status` en remplaçant l’identifiant du compte par la chaîne de `Bots`.
+`stopQueue` arrête aussi les jeux en attente. Pour consulter uniquement l’état de l’application 620, envoyez à `/Api/EXAAchievementManager/Bots/{bot}/Games/620/Automatic/status` en remplaçant l’identifiant du compte par la chaîne de `Bots`.
 
 ```json
 {"SteamId64":"<SteamID64>","Arguments":[],"Confirm":false}
@@ -542,7 +556,7 @@ Le contrôleur de planning accepte 2048 octets par requête maximum. Rechargez l
 
 ## Portal 2 et Legit Game Unlock
 
-Dans la section `ASFAchievementManager` existante d’ASF.json, ajoutez au besoin `"AssumeZeroForPortalMissingBlocks": true`. Par défaut false. Incluez l’application 620 dans SteamKitApps. Après redémarrage, le bloc manquant exige des données brutes concordantes du champ 0, une attribution correcte de 31 et 20 entrées, des cibles non protégées et une progression concordante. AssumeZeroForPortalWake reste indépendant.
+Dans la section `EXAAchievementManager` existante d’ASF.json, ajoutez au besoin `"AssumeZeroForPortalMissingBlocks": true`. Par défaut false. Incluez l’application 620 dans SteamKitApps. Après redémarrage, le bloc manquant exige des données brutes concordantes du champ 0, une attribution correcte de 31 et 20 entrées, des cibles non protégées et une progression concordante. AssumeZeroForPortalWake reste indépendant.
 
 Aucun zéro écrit au démarrage. L’aperçu simple ou multiple indique les masques cibles. Seul un déblocage confirmé transmet les champs concernés. Zéro est supposé pour les champs absents. Des bits inconnus peuvent être perdus sans récupération possible par sauvegarde. Les valeurs réelles rétablissent les contrôles normaux. La vérification stricte Steam n’écrase plus le cache d’affichage.
 

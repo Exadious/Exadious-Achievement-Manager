@@ -1,7 +1,7 @@
 using System.Text.Json;
-using static global::ASFAchievementManager.LocalData;
+using static global::EXAAchievementManager.LocalData;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed class Managers(BackupManager store, Func<uint,bool,Task<Game>> game,
     Func<uint,bool,Task<Achievement[]>> achievements, Func<uint,bool,Task<Statistic[]>> stats) {

@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed record BotInfo(string Name, ulong? SteamId64, bool Online);
 

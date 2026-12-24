@@ -5,7 +5,7 @@ using ArchiSteamFarm.IPC.Controllers.Api;
 using ArchiSteamFarm.IPC.Responses;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record LocalOperation(string SteamId64, string[] Arguments, bool Confirm = false) {
@@ -38,8 +38,8 @@ public sealed record LocalOperation(string SteamId64, string[] Arguments, bool C
 }
 
 [Route(ManagerController.Root)]
-public sealed class ManagerController(ASFAchievementManager plugin) : ArchiController {
-    internal const string Root = "/Api/ASFAchievementManager";
+public sealed class ManagerController(EXAAchievementManager plugin) : ArchiController {
+    internal const string Root = "/Api/EXAAchievementManager";
     private ObjectResult Error(int code, string reason) => StatusCode(code, new GenericResponse(false, reason));
     private IActionResult ResultOf(object result) => Ok(new GenericResponse<object>(result));
 

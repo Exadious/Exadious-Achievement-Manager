@@ -1,6 +1,6 @@
 using System.Net;
 using System.Text.Json;
-using ASFAchievementManager;
+using EXAAchievementManager;
 using Xunit;
 
 public sealed class SteamWriteTests : IDisposable {

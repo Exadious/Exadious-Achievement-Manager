@@ -2,10 +2,10 @@ using ArchiSteamFarm.Plugins.Interfaces;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
-public sealed partial class ASFAchievementManager : IWebServiceProvider, IWebInterface {
-    public string WebPath => "/ASFAchievementManager";
+public sealed partial class EXAAchievementManager : IWebServiceProvider, IWebInterface {
+    public string WebPath => "/EXAAchievementManager";
     public void OnConfiguringServices(IServiceCollection services) => services.AddSingleton(this);
 
     public void OnConfiguringEndpoints(IApplicationBuilder app) {

@@ -86,8 +86,8 @@ function ask(title,details,initial=null,accept=t('Bestätigen')){
   modal.showModal();(input.hidden?$('#cancel'):input).focus();
  });
 }
-const api=new URL('../Api/ASFAchievementManager/',location.href);
-const clientVersion='1.0.0';
+const api=new URL('../Api/EXAAchievementManager/',location.href);
+const clientVersion='1.1.0';
 let connectionTimer,connectionFailures=0,renderFailed=false;
 function transient(e){
  return e.name==='TimeoutError'||e instanceof TypeError||[408,429,500,502,503,504].includes(e.status);

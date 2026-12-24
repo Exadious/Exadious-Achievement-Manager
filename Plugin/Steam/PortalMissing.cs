@@ -1,7 +1,7 @@
 using SteamKit2.Internal;
 using System.Security.Cryptography;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed partial class SessionSchema {
     private readonly HashSet<string> assumed = new(StringComparer.Ordinal);
