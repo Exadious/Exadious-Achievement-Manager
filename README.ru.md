@@ -1,7 +1,7 @@
 <div align="center">
-  <p><a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <strong>Русский</strong> · <a href="README.fr.md">Français</a></p>
-  <img src="docs/brand/exadious.png" width="136" alt="Exadious">
+  <img src="docs/brand/exadious-shield.png" width="136" alt="Exadious">
   <h1>Exadious Achievement Manager</h1>
+  <hr width="85%">
   <p>Управляйте достижениями и статистикой Steam для ботов ArchiSteamFarm.</p>
   <p>
     <img alt="v1.0.0" src="https://img.shields.io/badge/v-1.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
@@ -9,11 +9,17 @@
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
   <p><strong><a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip">Скачать плагин (.zip)</a></strong> · <a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0">Описание выпуска</a></p>
+  <p><a href="docs/Manual.ru.md">Руководство</a> · <a href="CHANGELOG.ru.md">История версий</a> · <a href="ROADMAP.md">План развития</a></p>
+  <p><a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <strong>Русский</strong> · <a href="README.fr.md">Français</a></p>
 </div>
 
-![Панель с демонстрационными данными, составом библиотеки и активностью за семь дней](docs/dashboard-ru.png)
+<p align="center">
+  <img src="docs/dashboard-ru.png" width="960" alt="Панель с демонстрационными данными, составом библиотеки и активностью за семь дней">
+</p>
 
-| Возможности | Что можно делать |
+## Возможности
+
+| Раздел | Что можно делать |
 | --- | --- |
 | **Библиотека** | Искать игры по мере ввода, переключаться между плитками и списком, добавлять игры в избранное. |
 | **Достижения** | Фильтровать по редкости, сохранять подборки в профилях и проверять изменения перед открытием или сбросом достижений. |
@@ -24,11 +30,33 @@
 
 ## Быстрый старт
 
+Плагин разработан для ArchiSteamFarm 7.0.0.12 (.NET 11). Панель работает через ASF IPC.
+
 1. Скачайте ZIP-архив плагина по ссылке выше. Остановите ASF и создайте резервную копию текущей установки.
-2. Распакуйте архив в `plugins/ASFAchievementManager/`. Файл DLL и папка `www/` должны находиться в одном каталоге.
+2. Распакуйте архив в `plugins/ASFAchievementManager/`. Файл `ASFAchievementManager.dll` и папка `www/` должны находиться в одном каталоге.
 3. Запустите ASF с включённым IPC. Откройте **панель управления** (`/ASFAchievementManager/`) и выберите бота в сети.
 
-> [!IMPORTANT]
-> Запись через SteamKit работает в экспериментальном режиме и требует разрешения для каждой игры. HTTP передаёт пароль IPC открытым текстом. Разрешайте доступ только с доверенных устройств.
+## Проверка первой игры
 
-[Руководство](docs/Manual.ru.md) · [История версий](CHANGELOG.ru.md) · [План развития](ROADMAP.md)
+В разделе **Игры** найдите Portal 2 по названию или AppID `620` и откройте **Достижения**. Чтобы получить тот же список через ASF, замените `Demo` именем своего бота.
+
+```text
+!ach bot Demo list 620
+```
+
+По умолчанию данные Steam доступны только для чтения. Если значение отсутствует, откройте диагностику SteamKit2 в разделе **Статистика**. Неизвестное значение может отличаться от нуля.
+
+> [!IMPORTANT]
+> Запись через SteamKit работает в экспериментальном режиме и требует разрешения для каждой игры. HTTP передаёт пароль IPC открытым текстом. Разрешайте доступ только с доверенных устройств. Для изменения статистики в браузере требуется HTTPS или loopback.
+
+---
+
+<div align="center">
+
+EXADIOUS
+
+BUILDING TOOLS. CREATING EXPERIENCES.
+
+Made with passion by Exadious.
+
+</div>

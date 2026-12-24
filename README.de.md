@@ -1,7 +1,7 @@
 <div align="center">
-  <p><a href="README.md">English</a> · <strong>Deutsch</strong> · <a href="README.ru.md">Русский</a> · <a href="README.fr.md">Français</a></p>
-  <img src="docs/brand/exadious.png" width="136" alt="Exadious">
+  <img src="docs/brand/exadious-shield.png" width="136" alt="Exadious">
   <h1>Exadious Achievement Manager</h1>
+  <hr width="85%">
   <p>Verwalte Steam-Achievements und Statistiken deiner ArchiSteamFarm-Bots.</p>
   <p>
     <img alt="v1.0.0" src="https://img.shields.io/badge/v-1.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
@@ -9,11 +9,17 @@
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
   <p><strong><a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip">Plugin herunterladen (.zip)</a></strong> · <a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0">Versionshinweise</a></p>
+  <p><a href="docs/Handbuch.md">Handbuch</a> · <a href="CHANGELOG.de.md">Änderungsverlauf</a> · <a href="ROADMAP.md">Roadmap</a></p>
+  <p><a href="README.md">English</a> · <strong>Deutsch</strong> · <a href="README.ru.md">Русский</a> · <a href="README.fr.md">Français</a></p>
 </div>
 
-![Dashboard mit Beispieldaten, Verteilung der Spiele und Aktivitäten der letzten sieben Tage](docs/dashboard-de.png)
+<p align="center">
+  <img src="docs/dashboard-de.png" width="960" alt="Dashboard mit Beispieldaten, Verteilung der Spiele und Aktivitäten der letzten sieben Tage">
+</p>
 
-| Funktionen | Möglichkeiten |
+## Funktionen
+
+| Bereich | Möglichkeiten |
 | --- | --- |
 | **Bibliothek** | Spiele live suchen, zwischen Kacheln und Liste wechseln und Favoriten markieren. |
 | **Achievements** | Nach Seltenheit filtern, Auswahlen als Profile speichern und Freischaltungen oder Rücksetzungen vorab prüfen. |
@@ -24,11 +30,33 @@
 
 ## Schnellstart
 
+Entwickelt für ArchiSteamFarm 7.0.0.12 (.NET 11). Das Dashboard nutzt ASF-IPC.
+
 1. Lade die Plugin-ZIP oben herunter. Beende ASF und sichere deine bisherige Installation.
-2. Entpacke die ZIP in `plugins/ASFAchievementManager/`. Die DLL und der Ordner `www/` liegen nebeneinander.
+2. Entpacke die ZIP in `plugins/ASFAchievementManager/`. Die `ASFAchievementManager.dll` und der Ordner `www/` liegen nebeneinander.
 3. Starte ASF mit aktiviertem IPC. Öffne das **Dashboard** (`/ASFAchievementManager/`) und wähle einen Bot, der online ist.
 
-> [!IMPORTANT]
-> SteamKit-Schreibzugriffe sind experimentell und erfordern eine Freigabe je Spiel. HTTP überträgt dein IPC-Passwort im Klartext. Beschränke den Zugriff auf vertrauenswürdige Geräte.
+## Erstes Spiel prüfen
 
-[Handbuch](docs/Handbuch.md) · [Änderungsverlauf](CHANGELOG.de.md) · [Roadmap](ROADMAP.md)
+Suche unter **Spiele** nach Portal 2 oder der AppID `620` und öffne **Achievements**. Mit diesem ASF-Befehl liest du dieselbe Liste aus. Ersetze `Demo` durch deinen Botnamen.
+
+```text
+!ach bot Demo list 620
+```
+
+Standardmäßig liest das Plugin Steam-Daten nur aus. Fehlt ein Wert, öffne die SteamKit2-Diagnose unter **Statistiken**. Ein unbekannter Wert kann von null abweichen.
+
+> [!IMPORTANT]
+> SteamKit-Schreibzugriffe sind experimentell und erfordern eine Freigabe je Spiel. HTTP überträgt dein IPC-Passwort im Klartext. Beschränke den Zugriff auf vertrauenswürdige Geräte. Statistikänderungen im Browser erfordern HTTPS oder Loopback.
+
+---
+
+<div align="center">
+
+EXADIOUS
+
+BUILDING TOOLS. CREATING EXPERIENCES.
+
+Made with passion by Exadious.
+
+</div>

@@ -1,7 +1,7 @@
 <div align="center">
-  <p><a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a> · <strong>Français</strong></p>
-  <img src="docs/brand/exadious.png" width="136" alt="Exadious">
+  <img src="docs/brand/exadious-shield.png" width="136" alt="Exadious">
   <h1>Exadious Achievement Manager</h1>
+  <hr width="85%">
   <p>Gérez les succès et les statistiques Steam de vos bots ArchiSteamFarm.</p>
   <p>
     <img alt="v1.0.0" src="https://img.shields.io/badge/v-1.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
@@ -9,11 +9,17 @@
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
   <p><strong><a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip">Télécharger le plugin (.zip)</a></strong> · <a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0">Notes de version</a></p>
+  <p><a href="docs/Manual.fr.md">Guide</a> · <a href="CHANGELOG.fr.md">Historique des versions</a> · <a href="ROADMAP.md">Feuille de route</a></p>
+  <p><a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ru.md">Русский</a> · <strong>Français</strong></p>
 </div>
 
-![Tableau de bord avec données fictives, répartition des jeux et activité sur sept jours](docs/dashboard-fr.png)
+<p align="center">
+  <img src="docs/dashboard-fr.png" width="960" alt="Tableau de bord avec données fictives, répartition des jeux et activité sur sept jours">
+</p>
 
-| Fonctionnalités | Actions disponibles |
+## Fonctionnalités
+
+| Section | Actions disponibles |
 | --- | --- |
 | **Bibliothèque** | Recherchez des jeux à mesure que vous tapez, passez des vignettes à la liste et ajoutez des favoris. |
 | **Succès** | Filtrez par rareté, enregistrez vos sélections dans des profils et vérifiez les changements avant de débloquer ou de réinitialiser des succès. |
@@ -24,11 +30,33 @@
 
 ## Démarrage rapide
 
+Conçu pour ArchiSteamFarm 7.0.0.12 (.NET 11). Le tableau de bord utilise ASF IPC.
+
 1. Téléchargez le fichier ZIP du plugin ci-dessus. Arrêtez ASF et sauvegardez votre installation actuelle.
-2. Décompressez l’archive dans `plugins/ASFAchievementManager/`. Le fichier DLL et le dossier `www/` doivent être au même niveau.
+2. Décompressez l’archive dans `plugins/ASFAchievementManager/`. Le fichier `ASFAchievementManager.dll` et le dossier `www/` doivent être au même niveau.
 3. Démarrez ASF avec IPC activé. Ouvrez le **tableau de bord** (`/ASFAchievementManager/`) et sélectionnez un bot en ligne.
 
-> [!IMPORTANT]
-> Les modifications via SteamKit sont expérimentales et nécessitent une autorisation par jeu. HTTP transmet le mot de passe IPC en clair. Limitez l’accès aux appareils de confiance.
+## Vérifier un premier jeu
 
-[Guide](docs/Manual.fr.md) · [Historique des versions](CHANGELOG.fr.md) · [Feuille de route](ROADMAP.md)
+Dans **Jeux**, recherchez Portal 2 par nom ou par AppID `620`, puis ouvrez **Succès**. Pour consulter la même liste dans ASF, remplacez `Demo` par le nom de votre bot.
+
+```text
+!ach bot Demo list 620
+```
+
+Par défaut, le plugin accède à Steam en lecture seule. Si une valeur manque, consultez le diagnostic SteamKit2 dans **Statistiques**. Une valeur inconnue peut différer de zéro.
+
+> [!IMPORTANT]
+> Les modifications via SteamKit sont expérimentales et nécessitent une autorisation par jeu. HTTP transmet le mot de passe IPC en clair. Limitez l’accès aux appareils de confiance. La modification des statistiques dans le navigateur exige HTTPS ou une connexion en boucle locale.
+
+---
+
+<div align="center">
+
+EXADIOUS
+
+BUILDING TOOLS. CREATING EXPERIENCES.
+
+Made with passion by Exadious.
+
+</div>
