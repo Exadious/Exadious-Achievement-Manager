@@ -19,14 +19,17 @@
 
 ## Funktionen
 
-| Bereich | Möglichkeiten |
-| --- | --- |
-| **Bibliothek** | Spiele live suchen, zwischen Kacheln und Liste wechseln und Favoriten markieren. |
-| **Achievements** | Nach Seltenheit filtern, Auswahlen als Profile speichern und Freischaltungen oder Rücksetzungen vorab prüfen. |
-| **Statistiken** | Werte beobachten, unterstützte Felder ändern und Fortschritt über 7 oder 30 Tage vergleichen. |
-| **Automatisierung** | Mehrere Spiele einreihen, pausieren und nach einem ASF-Neustart automatisch fortfahren. |
-| **Verlauf** | Meldungen lesen, bis zu 20 Backups je Bot und Konto vergleichen und den Verlauf als JSON exportieren. |
-| **Darstellung** | Aus 14 Themes und vier Sprachen wählen und die Startseite festlegen. |
+<p align="left">
+  <img width="367" src="docs/features/de/library.svg" alt="Bibliothek — Spiele live suchen, zwischen Kacheln und Liste wechseln und Favoriten markieren.">&nbsp;&nbsp; <img width="367" src="docs/features/de/achievements.svg" alt="Achievements — Nach Seltenheit filtern, Auswahlen als Profile speichern und Freischaltungen oder Rücksetzungen vorab prüfen.">
+</p>
+
+<p align="left">
+  <img width="367" src="docs/features/de/statistics.svg" alt="Statistiken — Werte beobachten, unterstützte Felder ändern und Fortschritt über 7 oder 30 Tage vergleichen.">&nbsp;&nbsp; <img width="367" src="docs/features/de/automation.svg" alt="Automatisierung — Mehrere Spiele einreihen, pausieren und nach einem ASF-Neustart automatisch fortfahren.">
+</p>
+
+<p align="left">
+  <img width="367" src="docs/features/de/history.svg" alt="Verlauf — Meldungen lesen, bis zu 20 Backups je Bot und Konto vergleichen und den Verlauf als JSON exportieren.">&nbsp;&nbsp; <img width="367" src="docs/features/de/appearance.svg" alt="Darstellung — Aus 14 Themes und vier Sprachen wählen und die Startseite festlegen.">
+</p>
 
 ## Schnellstart
 

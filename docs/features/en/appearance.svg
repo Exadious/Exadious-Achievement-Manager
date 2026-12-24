@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="367" height="86" viewBox="0 0 367 86" role="img" aria-labelledby="title detail">
+  <title id="title">Appearance</title>
+  <desc id="detail">Choose from 14 themes and four languages.</desc>
+  <rect width="367" height="86" rx="8" fill="#181B20"/>
+  <g transform="translate(9 9)" fill="none" stroke="#E8212B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 4h3m4 0h7M2 14h7m4 0h3M5 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 14a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="8" y="51" font-size="16" font-weight="700" fill="#F6F8FA">Appearance</text>
+    <text x="8" y="75" font-size="12" fill="#A6ADBA">Choose from 14 themes and four languages.</text>
+  </g>
+</svg>

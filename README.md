@@ -19,14 +19,17 @@
 
 ## Features
 
-| Area | What you can do |
-| --- | --- |
-| **Library** | Search as you type, switch between tiles and lists, and mark favorites. |
-| **Achievements** | Filter by rarity, save selections as profiles, and preview unlocks or resets before confirming. |
-| **Statistics** | Track values, edit supported fields and compare progress over 7 or 30 days. |
-| **Automation** | Queue multiple games, pause and resume, and pick up after ASF restarts. |
-| **History** | Review notifications, compare up to 20 backups per bot and account, and export history as JSON. |
-| **Appearance** | Choose from 14 themes and four languages, and set your start page. |
+<p align="left">
+  <img width="367" src="docs/features/en/library.svg" alt="Library — Search as you type, switch between tiles and lists, and mark favorites.">&nbsp;&nbsp; <img width="367" src="docs/features/en/achievements.svg" alt="Achievements — Filter by rarity, save selections as profiles, and preview unlocks or resets before confirming.">
+</p>
+
+<p align="left">
+  <img width="367" src="docs/features/en/statistics.svg" alt="Statistics — Track values, edit supported fields and compare progress over 7 or 30 days.">&nbsp;&nbsp; <img width="367" src="docs/features/en/automation.svg" alt="Automation — Queue multiple games, pause and resume, and pick up after ASF restarts.">
+</p>
+
+<p align="left">
+  <img width="367" src="docs/features/en/history.svg" alt="History — Review notifications, compare up to 20 backups per bot and account, and export history as JSON.">&nbsp;&nbsp; <img width="367" src="docs/features/en/appearance.svg" alt="Appearance — Choose from 14 themes and four languages, and set your start page.">
+</p>
 
 ## Quick start
 

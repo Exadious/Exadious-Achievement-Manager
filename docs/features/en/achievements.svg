@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="367" height="86" viewBox="0 0 367 86" role="img" aria-labelledby="title detail">
+  <title id="title">Achievements</title>
+  <desc id="detail">Filter by rarity and preview unlocks or resets.</desc>
+  <rect width="367" height="86" rx="8" fill="#181B20"/>
+  <g transform="translate(9 9)" fill="none" stroke="#E8212B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 2h8v5a4 4 0 0 1-8 0zM5 4H1v1q0 4 4 4M13 4h4v1q0 4-4 4M9 11v5M5 16h8"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="8" y="51" font-size="16" font-weight="700" fill="#F6F8FA">Achievements</text>
+    <text x="8" y="75" font-size="12" fill="#A6ADBA">Filter by rarity and preview unlocks or resets.</text>
+  </g>
+</svg>

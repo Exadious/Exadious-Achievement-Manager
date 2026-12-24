@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="367" height="86" viewBox="0 0 367 86" role="img" aria-labelledby="title detail">
+  <title id="title">Library</title>
+  <desc id="detail">Find games as you type and mark favorites.</desc>
+  <rect width="367" height="86" rx="8" fill="#181B20"/>
+  <g transform="translate(9 9)" fill="none" stroke="#E8212B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 2h3v14H2zM8 2v14M11 3l3-1 3 13-3 1z"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="8" y="51" font-size="16" font-weight="700" fill="#F6F8FA">Library</text>
+    <text x="8" y="75" font-size="12" fill="#A6ADBA">Find games as you type and mark favorites.</text>
+  </g>
+</svg>
