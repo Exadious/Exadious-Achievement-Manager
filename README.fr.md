@@ -24,15 +24,15 @@ Exadious Achievement Manager réunit les bibliothèques Steam de vos bots ArchiS
 ## Fonctionnalités
 
 <p align="left">
-  <img width="367" src="docs/features/fr/library.svg" alt="Bibliothèque — Recherchez des jeux à mesure que vous tapez, passez des vignettes à la liste et ajoutez des favoris.">&nbsp;&nbsp; <img width="367" src="docs/features/fr/achievements.svg" alt="Succès — Filtrez par rareté, enregistrez vos sélections dans des profils et vérifiez les changements avant de débloquer ou de réinitialiser des succès.">
+  <img width="367" src="docs/features/fr/library.svg" alt="Bibliothèque — Recherchez en direct et ajoutez des jeux aux favoris." title="Bibliothèque — Recherchez des jeux à mesure que vous tapez, passez des vignettes à la liste et ajoutez des favoris.">&nbsp;&nbsp; <img width="367" src="docs/features/fr/achievements.svg" alt="Succès — Filtrez par rareté et prévisualisez les modifications." title="Succès — Filtrez par rareté, enregistrez vos sélections dans des profils et vérifiez les changements avant de débloquer ou de réinitialiser des succès.">
 </p>
 
 <p align="left">
-  <img width="367" src="docs/features/fr/statistics.svg" alt="Statistiques — Suivez les valeurs, modifiez les champs pris en charge et comparez votre progression sur 7 ou 30 jours.">&nbsp;&nbsp; <img width="367" src="docs/features/fr/automation.svg" alt="Automatisation — Ajoutez plusieurs jeux à la file, mettez-la en pause et reprenez automatiquement après un redémarrage d’ASF.">
+  <img width="367" src="docs/features/fr/statistics.svg" alt="Statistiques — Comparez votre progression sur 7 ou 30 jours." title="Statistiques — Suivez les valeurs, modifiez les champs pris en charge et comparez votre progression sur 7 ou 30 jours.">&nbsp;&nbsp; <img width="367" src="docs/features/fr/automation.svg" alt="Automatisation — La file de jeux reprend après un redémarrage d’ASF." title="Automatisation — Ajoutez plusieurs jeux à la file, mettez-la en pause et reprenez automatiquement après un redémarrage d’ASF.">
 </p>
 
 <p align="left">
-  <img width="367" src="docs/features/fr/history.svg" alt="Historique — Consultez les notifications, comparez jusqu’à 20 sauvegardes par bot et par compte et exportez l’historique en JSON.">&nbsp;&nbsp; <img width="367" src="docs/features/fr/appearance.svg" alt="Affichage — Choisissez parmi 14 thèmes et quatre langues et définissez votre page d’accueil.">
+  <img width="367" src="docs/features/fr/history.svg" alt="Historique — Comparez les sauvegardes et exportez l’historique en JSON." title="Historique — Consultez les notifications, comparez jusqu’à 20 sauvegardes par bot et par compte et exportez l’historique en JSON.">&nbsp;&nbsp; <img width="367" src="docs/features/fr/appearance.svg" alt="Affichage — Choisissez parmi 14 thèmes et quatre langues." title="Affichage — Choisissez parmi 14 thèmes et quatre langues et définissez votre page d’accueil.">
 </p>
 
 ## Démarrage rapide

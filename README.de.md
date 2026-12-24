@@ -24,15 +24,15 @@ Exadious Achievement Manager bündelt die Steam-Bibliotheken deiner ArchiSteamFa
 ## Funktionen
 
 <p align="left">
-  <img width="367" src="docs/features/de/library.svg" alt="Bibliothek — Spiele live suchen, zwischen Kacheln und Liste wechseln und Favoriten markieren.">&nbsp;&nbsp; <img width="367" src="docs/features/de/achievements.svg" alt="Achievements — Nach Seltenheit filtern, Auswahlen als Profile speichern und Freischaltungen oder Rücksetzungen vorab prüfen.">
+  <img width="367" src="docs/features/de/library.svg" alt="Bibliothek — Spiele live suchen und Favoriten markieren." title="Bibliothek — Spiele live suchen, zwischen Kacheln und Liste wechseln und Favoriten markieren.">&nbsp;&nbsp; <img width="367" src="docs/features/de/achievements.svg" alt="Achievements — Nach Seltenheit filtern und Änderungen vorab prüfen." title="Achievements — Nach Seltenheit filtern, Auswahlen als Profile speichern und Freischaltungen oder Rücksetzungen vorab prüfen.">
 </p>
 
 <p align="left">
-  <img width="367" src="docs/features/de/statistics.svg" alt="Statistiken — Werte beobachten, unterstützte Felder ändern und Fortschritt über 7 oder 30 Tage vergleichen.">&nbsp;&nbsp; <img width="367" src="docs/features/de/automation.svg" alt="Automatisierung — Mehrere Spiele einreihen, pausieren und nach einem ASF-Neustart automatisch fortfahren.">
+  <img width="367" src="docs/features/de/statistics.svg" alt="Statistiken — Den Fortschritt über 7 oder 30 Tage vergleichen." title="Statistiken — Werte beobachten, unterstützte Felder ändern und Fortschritt über 7 oder 30 Tage vergleichen.">&nbsp;&nbsp; <img width="367" src="docs/features/de/automation.svg" alt="Automatisierung — Spiele einreihen und nach ASF-Neustarts fortfahren." title="Automatisierung — Mehrere Spiele einreihen, pausieren und nach einem ASF-Neustart automatisch fortfahren.">
 </p>
 
 <p align="left">
-  <img width="367" src="docs/features/de/history.svg" alt="Verlauf — Meldungen lesen, bis zu 20 Backups je Bot und Konto vergleichen und den Verlauf als JSON exportieren.">&nbsp;&nbsp; <img width="367" src="docs/features/de/appearance.svg" alt="Darstellung — Aus 14 Themes und vier Sprachen wählen und die Startseite festlegen.">
+  <img width="367" src="docs/features/de/history.svg" alt="Verlauf — Backups vergleichen und den Verlauf als JSON exportieren." title="Verlauf — Meldungen lesen, bis zu 20 Backups je Bot und Konto vergleichen und den Verlauf als JSON exportieren.">&nbsp;&nbsp; <img width="367" src="docs/features/de/appearance.svg" alt="Darstellung — Aus 14 Themes und vier Sprachen wählen." title="Darstellung — Aus 14 Themes und vier Sprachen wählen und die Startseite festlegen.">
 </p>
 
 ## Schnellstart
