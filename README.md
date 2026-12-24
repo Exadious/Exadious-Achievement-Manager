@@ -17,6 +17,10 @@
   <img src="docs/dashboard-en.png" width="960" alt="Dashboard preview with sample data, library breakdown and seven days of activity">
 </p>
 
+## About the project
+
+Exadious Achievement Manager brings the Steam libraries of your ArchiSteamFarm bots into one web dashboard. Switch between bots to see which achievements each account still needs in a game like Portal 2. Once you confirm an automated schedule, ASF keeps working through the queue even after you close the browser.
+
 ## Features
 
 <p align="left">

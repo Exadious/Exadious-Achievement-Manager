@@ -17,6 +17,10 @@
   <img src="docs/dashboard-fr.png" width="960" alt="Tableau de bord avec données fictives, répartition des jeux et activité sur sept jours">
 </p>
 
+## À propos du projet
+
+Exadious Achievement Manager réunit les bibliothèques Steam de vos bots ArchiSteamFarm dans un seul tableau de bord web. Passez d’un bot à l’autre pour voir, par exemple, quels succès de Portal 2 restent à débloquer sur chaque compte. Une fois le planning automatique confirmé, ASF continue de traiter la file d’attente même si vous fermez le navigateur.
+
 ## Fonctionnalités
 
 <p align="left">
