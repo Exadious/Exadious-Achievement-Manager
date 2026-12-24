@@ -207,7 +207,7 @@ games, list und stats akzeptieren optional eine abschließende Seitenzahl ab 1. 
 
 ## Datenquellen und Grenzen
 
-IBotCommand übergibt den Bot und die ASF-Zugriffsstufe. Bot.GetRequiredHandler<SteamUnifiedMessages>() nutzt dessen bestehende Sitzung. Der Player-Dienst aus SteamKit2 im ASF-Release stellt GetOwnedGames, GetGameAchievements, GetUserAchievements und GetUserStats bereit. Diese Steam-Protokollmethoden können sich ändern. Es gibt keine zusätzliche Anmeldung und keinen API-Key.
+IBotCommand übergibt den Bot und die ASF-Zugriffsstufe. `Bot.GetRequiredHandler<SteamUnifiedMessages>()` nutzt dessen bestehende Sitzung. Der Player-Dienst aus SteamKit2 im ASF-Release stellt GetOwnedGames, GetGameAchievements, GetUserAchievements und GetUserStats bereit. Diese Steam-Protokollmethoden können sich ändern. Es gibt keine zusätzliche Anmeldung und keinen API-Key.
 
 Der Steam-Lesecache bleibt im Speicher. Pro Bot und SteamID gilt ein Cache von fünf Minuten für die Bibliothek und einer Minute für Details. Pro Bot wird eine Abfrage gleichzeitig bearbeitet, global maximal vier. Die Wartezeit pro Befehl beträgt maximal 45 Sekunden. Bereits versandte Steam-Anfragen können danach noch auslaufen.
 
@@ -303,7 +303,7 @@ Listen für einzelne Bots verwenden `page=1&size=25` mit maximal 100 Ergebnissen
 {"SteamId64":"76561198000000000","Arguments":["620","on"],"Confirm":false}
 ```
 
-Arguments enthält die einzelnen Argumente des jeweiligen Commands ohne Präfix und Aktionsnamen. Zulässig sind favorite, watch, time, profile, backup, archive, compare, export, history-export, import, restore und undo. Das Ergebnis steht in Result.Message. Kein beliebiger ASF-Command wird über diesen Endpunkt ausgeführt.
+Arguments enthält die einzelnen Argumente des jeweiligen Commands ohne Präfix und Aktionsnamen. Zulässig sind favorite, watch, time, profile, backup, backup-delete, archive, compare, export, history-export, import, restore und undo. Das Ergebnis steht in Result.Message. Kein beliebiger ASF-Command wird über diesen Endpunkt ausgeführt.
 
 * restore mit einer Backup-ID und Confirm=false zeigt die Vorschau. Dieselbe ID mit Confirm=true stellt die lokalen Felder wieder her.
 * undo mit leerer Argumentliste liefert die Vorschau und die ID. Bestätigen mit der zurückgegebenen ID als einzigem Argument und Confirm=true.
@@ -435,11 +435,11 @@ Bei zwei übereinstimmenden leeren Antworten für Portal 2 wiederholt die Statis
 
 ### Portal 2 und Bit 0
 
-Im geprüften Schema sind in Feld 0 die Bits 1 bis 31 Achievements zugeordnet. Bit 0 fehlt in der Zuordnung. Über seine Bedeutung oder seinen Wert sagt das Schema nichts aus. Die Weckruf-Vorschau zeigt beide möglichen Ergebnisse getrennt. Ohne Rohwert bleibt die Erstfreischaltung für diese Maske gesperrt. Eine fehlende oder doppelte Statistik-ID verhindert die Schreibfreigabe. Bei explizitem Rohwert erhält die bestehende Bitoperation alle Nachbarbits.
+Im geprüften Schema sind in Feld 0 die Bits 1 bis 31 Achievements zugeordnet. Bit 0 fehlt in der Zuordnung. Über seine Bedeutung oder seinen Wert sagt das Schema nichts aus. Die Weckruf-Vorschau zeigt beide möglichen Ergebnisse getrennt. Ohne Rohwert bleibt die Erstfreischaltung für diese Maske standardmäßig gesperrt. Eine fehlende oder doppelte Statistik-ID verhindert die Schreibfreigabe. Bei explizitem Rohwert erhält die bestehende Bitoperation alle Nachbarbits.
 
 ### Experimentelle Erstfreischaltung
 
-Die einzige Ausnahme von der Rohwertpflicht gilt für „Weckruf“ in Portal 2 mit aktiver SteamKit-Freigabe. Zwei leere Antworten mit gleicher Schema-Datei und expliziter CRC 0, genau 0/51, eindeutige Namen und eine vollständige Zuordnung aller 32 Bits des Zielblocks sind erforderlich. Schutzmerkmale, Fortschrittsregeln oder abweichende Startwerte im Block sperren die Erstfreischaltung. Der Ausgangswert ist abgeleitet. Die Annahme durch Steam wurde nicht live geprüft.
+Bei vollständig leerem Datensatz gilt die Ausnahme von der Rohwertpflicht gilt für „Weckruf“ in Portal 2 mit aktiver SteamKit-Freigabe. Zwei leere Antworten mit gleicher Schema-Datei und expliziter CRC 0, genau 0/51, eindeutige Namen und eine vollständige Zuordnung aller 32 Bits des Zielblocks sind erforderlich. Nur die oben beschriebene Ausnahme AssumeZeroForPortalWake erlaubt eine Lücke bei Bit 0. Schutzmerkmale, Fortschrittsregeln oder abweichende Startwerte im Block sperren die Erstfreischaltung. Der Ausgangswert ist abgeleitet. Die Annahme durch Steam wurde nicht live geprüft.
 
 1. Als ASF-Owner mit `!ach bot Demo support 620` die Voraussetzungen ohne Schreibprobe prüfen. Das Plugin zeigt den Befund auch auf der Achievement-Seite. Die bisherige Simulation bleibt separat.
 2. Mit `!ach bot Demo unlock 620 ACH.SURVIVE_CONTAINER_RIDE` eine Vorschau für die Bot-Sitzung anfordern. Die Vorschau schreibt nichts. Die Webvorschau erfordert eine separate Bestätigung im selben Transportmodus.
