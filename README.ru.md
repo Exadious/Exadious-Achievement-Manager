@@ -4,11 +4,11 @@
   <hr width="85%">
   <p>Управляйте достижениями и статистикой Steam для ботов ArchiSteamFarm.</p>
   <p>
-    <img alt="v1.0.0" src="https://img.shields.io/badge/v-1.0.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
+    <img alt="v1.1.0" src="https://img.shields.io/badge/v-1.1.0-E8212B?style=for-the-badge&amp;labelColor=1B191A">
     <img alt="ASF 7.0.0.12" src="https://img.shields.io/badge/ASF-7.0.0.12-242122?style=for-the-badge&amp;labelColor=B81721">
     <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-E8212B?style=for-the-badge&amp;labelColor=1B191A">
   </p>
-  <p><strong><a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.0.0/Exadious-Achievement-Manager-1.0.0.zip">Скачать плагин (.zip)</a></strong> · <a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0">Описание выпуска</a></p>
+  <p><strong><a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/download/v1.1.0/Exadious-Achievement-Manager-1.1.0.zip">1.1.0 · Скачать плагин (.zip)</a></strong> · <a href="https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.1.0">Описание выпуска</a></p>
   <p><a href="docs/Manual.ru.md">Руководство</a> · <a href="CHANGELOG.ru.md">История версий</a> · <a href="ROADMAP.md">План развития</a></p>
   <p><a href="README.md">English</a> · <a href="README.de.md">Deutsch</a> · <strong>Русский</strong> · <a href="README.fr.md">Français</a></p>
 </div>
@@ -39,9 +39,11 @@ Exadious Achievement Manager объединяет библиотеки Steam в�
 
 Плагин разработан для ArchiSteamFarm 7.0.0.12 (.NET 11). Панель работает через ASF IPC.
 
-1. Скачайте ZIP-архив плагина по ссылке выше. Остановите ASF и создайте резервную копию текущей установки.
-2. Распакуйте архив в `plugins/ASFAchievementManager/`. Файл `ASFAchievementManager.dll` и папка `www/` должны находиться в одном каталоге.
-3. Запустите ASF с включённым IPC. Откройте **панель управления** (`/ASFAchievementManager/`) и выберите бота в сети.
+> [Переход на EXAAchievementManager](docs/Manual.ru.md#переход-на-exaachievementmanager)
+
+1. Остановите ASF и сохраните копии плагина и каталога config. [Сборка 1.1.0 из исходников](docs/Manual.ru.md#сборка-в-powershell).
+2. Уберите старый плагин из пути поиска. Не загружайте обе DLL. Распакуйте новый архив так, чтобы получились следующие пути — `plugins/EXAAchievementManager/EXAAchievementManager.dll`, `plugins/EXAAchievementManager/www/index.html`.
+3. Запустите ASF с включённым IPC. Откройте **панель управления** (`/EXAAchievementManager/`) и выберите бота в сети.
 
 ## Проверка первой игры
 

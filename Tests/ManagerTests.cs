@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.IO.Compression;
-using ASFAchievementManager;
+using EXAAchievementManager;
 using Xunit;
 
 public sealed class ManagerTests : IDisposable {

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Caching.Memory;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed class ReadError(string message) : Exception(message);
 

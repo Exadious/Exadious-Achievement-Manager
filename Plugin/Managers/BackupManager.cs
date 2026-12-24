@@ -2,9 +2,9 @@ using System.Security.Cryptography;
 using System.Text;
 using System.IO.Compression;
 using System.Text.Json;
-using static global::ASFAchievementManager.LocalData;
+using static global::EXAAchievementManager.LocalData;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed class BackupManager(string root, Owner owner, Action check) {
     internal static string Folder(string root, Owner owner) => Path.Combine(root,

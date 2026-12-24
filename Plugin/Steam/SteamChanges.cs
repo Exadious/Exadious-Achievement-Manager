@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed record SteamResult(string Message, string? Ticket = null);
 internal sealed record Plan(Owner Owner, uint App, string Channel, string Action, string[] Arguments,

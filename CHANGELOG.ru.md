@@ -6,6 +6,14 @@
 
 Для некоторых ранних версий нет отдельного выпуска на GitHub.
 
+## [1.1.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.1.0)
+
+[Переход на EXAAchievementManager](docs/Manual.ru.md#переход-на-exaachievementmanager)
+
+`ASFAchievementManager` → `EXAAchievementManager`
+
+Остановите ASF, сохраните копию плагина и всего каталога config. Уберите старый плагин из пути поиска. Переименуйте папку данных в config и ключ ASF.json по новому идентификатору. Старые имена поддерживаются по отдельности. Дубли папок или ключей отключают плагин. Обновите закладки и клиенты IPC. Перед откатом верните прежние имена.
+
 ## [1.0.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0)
 
 - Новое имя отображается в ASF, IPC, браузере и панели управления. DLL, ключ настроек, каталог данных и адреса сохранены.

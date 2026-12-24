@@ -1,9 +1,9 @@
 using System.Text.Json;
 using ArchiSteamFarm.Steam;
-using ASFAchievementManager;
+using EXAAchievementManager;
 using Microsoft.AspNetCore.Mvc;
 using Xunit;
-using Plugin = ASFAchievementManager.ASFAchievementManager;
+using Plugin = EXAAchievementManager.EXAAchievementManager;
 
 public sealed class IpcTests : IDisposable {
     private readonly DirectoryInfo root = Directory.CreateTempSubdirectory("asfam-ipc-");

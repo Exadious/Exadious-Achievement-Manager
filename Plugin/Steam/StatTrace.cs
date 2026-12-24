@@ -1,7 +1,7 @@
 using SteamKit2;
 using SteamKit2.Internal;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal sealed class StatTrace {
     private readonly List<string> lines = [];

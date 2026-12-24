@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Xunit;
-using Plugin = ASFAchievementManager.ASFAchievementManager;
-using ASFAchievementManager;
+using Plugin = EXAAchievementManager.EXAAchievementManager;
+using EXAAchievementManager;
 
 public class PluginTests {
     [Fact]
@@ -17,12 +17,30 @@ public class PluginTests {
     }
 
     [Fact]
-    public void BrandKeepsExistingInstallationIdentity() {
+    public void BrandUsesExaIdentity() {
         var plugin = new Plugin(Console.WriteLine, Assert.Fail);
         Assert.Equal("Exadious Achievement Manager",plugin.Name);
-        Assert.Equal("ASFAchievementManager",Plugin.StorageId);
-        Assert.Equal("/ASFAchievementManager",plugin.WebPath);
-        Assert.Equal("/Api/ASFAchievementManager",ManagerController.Root);
+        Assert.Equal("EXAAchievementManager",Plugin.StorageId);
+        Assert.Equal("/EXAAchievementManager",plugin.WebPath);
+        Assert.Equal("/Api/EXAAchievementManager",ManagerController.Root);
+    }
+
+    [Fact]
+    public void UpgradePreservesLegacyConfigurationAndDetectsConflicts() {
+        var settings = new Dictionary<string, JsonElement> {
+            [Plugin.LegacyId] = JsonSerializer.SerializeToElement(new { Enabled = false })
+        };
+        Assert.False(PluginConfig.Read(settings).Enabled);
+        settings[Plugin.StorageId] = JsonSerializer.SerializeToElement(new { Enabled = true });
+        Assert.Throws<JsonException>(() => PluginConfig.Read(settings));
+        var root = Directory.CreateTempSubdirectory();
+        try {
+            Assert.Equal(Plugin.StorageId, Plugin.ResolveFolder(root.FullName));
+            root.CreateSubdirectory(Plugin.LegacyId);
+            Assert.Equal(Plugin.LegacyId, Plugin.ResolveFolder(root.FullName));
+            root.CreateSubdirectory(Plugin.StorageId);
+            Assert.Throws<IOException>(() => Plugin.ResolveFolder(root.FullName));
+        } finally { root.Delete(true); }
     }
 
     [Theory]
@@ -33,7 +51,7 @@ public class PluginTests {
         List<string> warnings = [];
         var plugin = new Plugin(Assert.Fail, warnings.Add);
         await plugin.OnASFInit(new Dictionary<string, JsonElement> {
-            ["ASFAchievementManager"] = JsonSerializer.Deserialize<JsonElement>(json)
+            ["EXAAchievementManager"] = JsonSerializer.Deserialize<JsonElement>(json)
         });
         Assert.False(plugin.Config.Enabled);
         Assert.Single(warnings);
@@ -43,7 +61,7 @@ public class PluginTests {
     public async Task ReadsPluginSection() {
         var plugin = new Plugin(Console.WriteLine, Assert.Fail);
         await plugin.OnASFInit(new Dictionary<string, JsonElement> {
-            ["ASFAchievementManager"] = JsonSerializer.SerializeToElement(new { Enabled = false, LogBotEvents = true })
+            ["EXAAchievementManager"] = JsonSerializer.SerializeToElement(new { Enabled = false, LogBotEvents = true })
         });
         Assert.Equal(new PluginConfig { Enabled = false, LogBotEvents = true }, plugin.Config);
     }

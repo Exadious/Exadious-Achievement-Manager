@@ -6,6 +6,14 @@
 
 Die Einträge fassen die dokumentierten Änderungen in absteigender Versionsfolge zusammen. Frühere Entwicklungsstände sind hier auch dann aufgeführt, wenn es dafür kein eigenes GitHub-Release gibt.
 
+## [1.1.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.1.0)
+
+[Umstellung auf EXAAchievementManager](docs/Handbuch.md#umstellung-auf-exaachievementmanager)
+
+`ASFAchievementManager` → `EXAAchievementManager`
+
+Beende ASF und sichere das Plugin und den gesamten config-Ordner. Entferne das alte Plugin aus dem Suchpfad. Benenne den bisherigen Datenordner unter config und den Schlüssel in ASF.json in die neue Kennung um. Alte Namen werden einzeln unterstützt. Doppelte Ordner oder Schlüssel deaktivieren das Plugin. Aktualisiere Lesezeichen und IPC-Clients. Mache die Umbenennung vor einem Rollback rückgängig.
+
 ## [1.0.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0)
 
 - Der neue Produktname **Exadious Achievement Manager** erscheint in ASF, IPC, Browser und Dashboard. DLL, Konfigurationsschlüssel, Datenpfad und Webadressen bleiben kompatibel.

@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal record Owner(string Bot, ulong SteamId);
 internal record Snapshot(Game Game, Achievement[] Achievements, StatValue[] Statistics);

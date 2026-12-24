@@ -1,7 +1,7 @@
 using SteamKit2;
 using SteamKit2.Internal;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal static class AchievementStates {
     // Session reads additionally require an identical schema, CRC and matching overlapping values.

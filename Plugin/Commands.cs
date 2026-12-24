@@ -1,9 +1,9 @@
 using ArchiSteamFarm.Steam;
 using System.Runtime.CompilerServices;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
-public sealed partial class ASFAchievementManager {
+public sealed partial class EXAAchievementManager {
     private readonly ConditionalWeakTable<Bot, Library> libraries = new();
 
     internal static bool Allowed(EBotUserAccess access) =>

@@ -14,3 +14,4 @@ Diese Reihenfolge gilt bis einschließlich der Fertigstellung von 1.0.0. Der Sta
 | 0.31.0 | Benachrichtigungen | Mittel | Fertig |
 | 0.32.0 | Erweiterte Einstellungen und Personalisierung | Mittel | Fertig |
 | 1.0.0 | Abschließende Stabilisierung und Dokumentation | Release | Fertig |
+| 1.1.0 | Technische Kennung EXAAchievementManager und Kompatibilität für vorhandene Daten | Nach 1.0.0 | Lokal gebaut, getestet und ZIP geprüft. Nicht auf dem NAS installiert. |

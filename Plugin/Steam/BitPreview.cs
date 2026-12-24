@@ -1,7 +1,7 @@
 using SteamKit2.Internal;
 using System.Globalization;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 // Presentation only. No raw Steam value, session grant, change, or confirmation ticket.
 internal sealed record BitPreview(string Api, string Name, int Total, string? Mapping) {

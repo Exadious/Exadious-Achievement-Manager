@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal static class GlobalRates {
     private static readonly HttpClient Client = new(new HttpClientHandler {

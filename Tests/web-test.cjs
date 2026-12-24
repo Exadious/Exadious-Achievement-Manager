@@ -1,7 +1,7 @@
 const {chromium}=require(require('fs').existsSync(__dirname+'/bin/package/index.js')?'./bin/package':'playwright-core');
 const assert=require('node:assert/strict');
 const password=require('fs').readFileSync(0,'utf8').trim();
-const url=process.argv[2]+'/ASFAchievementManager/';
+const url=process.argv[2]+'/EXAAchievementManager/';
 const bot={Name:'Demo',Online:true,SteamId64:'76561198000000000'};
 const game={Id:620,Name:'Portal 2',Minutes:245};
 const library=[game,{Id:108710,Name:'Alan Wake',Minutes:120},{Id:730,Name:'Counter-Strike 2',Minutes:180}];
@@ -32,10 +32,10 @@ const fixtures={
   await page.screenshot({path:__dirname+'/bin/dashboard.png',fullPage:true});
   let waiting=[],verifying=0,running=false,paused=false,missStatus=false,missSettings=false;
   let publisher=false,transport='HTTP';
-  await page.route('**/Api/ASFAchievementManager/**',async route=>{
+  await page.route('**/Api/EXAAchievementManager/**',async route=>{
    const req=route.request(),key=new URL(req.url()).pathname.split('/').pop();
    if(key==='Settings'&&missSettings){missSettings=false;return route.fulfill({status:503,json:{Success:false}})}
-   if(key==='Settings')return route.fulfill({json:{Success:true,Result:{Transport:transport,Version:'1.0.0.0',Name:'Exadious Achievement Manager',SteamKit:publisher,SteamWrites:publisher}}});
+   if(key==='Settings')return route.fulfill({json:{Success:true,Result:{Transport:transport,Version:'1.1.0.0',Name:'Exadious Achievement Manager',SteamKit:publisher,SteamWrites:publisher}}});
    if(key==='Order'){
     assert.deepEqual(req.postDataJSON(),[]);
     return route.fulfill({json:{Success:true,Result:{Count:2,Order:['WIN','TWO','ONE'].map(Api=>({Api,Earliest:1,Latest:3}))}}});

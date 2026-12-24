@@ -6,6 +6,14 @@
 
 Earlier development builds may have no GitHub release.
 
+## [1.1.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.1.0)
+
+[Upgrade to EXAAchievementManager](docs/Manual.md#upgrade-to-exaachievementmanager)
+
+`ASFAchievementManager` → `EXAAchievementManager`
+
+Stop ASF and back up the plugin and the entire config directory. Remove the old plugin from the search path. Rename the old data folder under config and the ASF.json key to the new identifier. Legacy names are accepted individually. Duplicate folders or keys disable the plugin. Update bookmarks and IPC clients. Reverse the renames before rollback.
+
 ## [1.0.0](https://github.com/Exadious/Exadious-Achievement-Manager/releases/tag/v1.0.0)
 
 - The new name appears in ASF, IPC, the browser and the dashboard. The DLL, settings key, data directory and URLs remain unchanged.

@@ -1,9 +1,9 @@
 using ArchiSteamFarm.Steam;
-using ASFAchievementManager;
+using EXAAchievementManager;
 using SteamKit2;
 using SteamKit2.Internal;
 using Xunit;
-using Plugin = ASFAchievementManager.ASFAchievementManager;
+using Plugin = EXAAchievementManager.EXAAchievementManager;
 
 public class LibraryTests {
     internal sealed class Fake : ISteamReader {

@@ -9,8 +9,8 @@ if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne '54f82576cf49f24eefb4d3046d8c
 $exe = (Get-Command $Dotnet -CommandType Application).Source
 $dir = Join-Path $PSScriptRoot ("bin/ipc-" + [guid]::NewGuid().ToString('N'))
 Expand-Archive $zip -DestinationPath $dir
-$plugins = New-Item -ItemType Directory (Join-Path $dir 'plugins/ASFAchievementManager')
-Copy-Item (Join-Path $root 'Plugin/bin/Release/net11.0/ASFAchievementManager.dll') $plugins.FullName
+$plugins = New-Item -ItemType Directory (Join-Path $dir 'plugins/EXAAchievementManager')
+Copy-Item (Join-Path $root 'Plugin/bin/Release/net11.0/EXAAchievementManager.dll') $plugins.FullName
 Copy-Item (Join-Path $root 'Plugin/bin/Release/net11.0/www') $plugins.FullName -Recurse
 $config = Join-Path $dir 'config/ASF.json'
 $headers = @{ Authentication = [guid]::NewGuid().ToString('N') }
@@ -35,7 +35,7 @@ function Test-ManagerResponse($path, $expected, $auth, $body = $null) {
 $process = $null
 try {
     @{ IPC = $true; IPCPassword = $headers.Authentication; Headless = $true; UpdatePeriod = 0; Statistics = $false
-       ASFAchievementManager = @{ LogBotEvents = $true; SteamKitApps = @(if ($SteamKit) {620}) } } | ConvertTo-Json -Depth 5 | Set-Content $config
+       EXAAchievementManager = @{ LogBotEvents = $true; SteamKitApps = @(if ($SteamKit) {620}) } } | ConvertTo-Json -Depth 5 | Set-Content $config
     $process = Start-Process $exe -WorkingDirectory $dir -ArgumentList 'ArchiSteamFarm.dll --no-restart --no-config-migrate' -WindowStyle Hidden -RedirectStandardOutput $log -RedirectStandardError (Join-Path $dir 'stderr.txt') -PassThru
     for ($i = 0; $i -lt 100; $i++) {
         Start-Sleep -Milliseconds 500
@@ -47,16 +47,16 @@ try {
         }
     }
     if ($base.EndsWith(':0')) { throw "ASF did not start, see $log" }
-    $api = '/Api/ASFAchievementManager'
+    $api = '/Api/EXAAchievementManager'
     foreach ($asset in '','index.html','ui.css','themes.css','languages.js','app.js','summit.svg') {
-        $web = Invoke-WebRequest "$base/ASFAchievementManager/$asset" -NoProxy
+        $web = Invoke-WebRequest "$base/EXAAchievementManager/$asset" -NoProxy
         if ($web.StatusCode -ne 200 -or $web.RawContentLength -lt 100) { throw "Missing asset $asset" }
         if (!$asset -and $web.Content -notmatch 'Exadious Achievement Manager') { throw 'Wrong landing page' }
-        Write-Host "200 /ASFAchievementManager/$asset"
+        Write-Host "200 /EXAAchievementManager/$asset"
     }
     $null = Test-ManagerResponse "$api/Bots" 401 @{}
     $settings = Test-ManagerResponse "$api/Settings" 200 $headers
-    if ($settings.Result.Name -ne 'Exadious Achievement Manager' -or $settings.Result.Version -ne '1.0.0.0') { throw 'Unexpected plugin identity' }
+    if ($settings.Result.Name -ne 'Exadious Achievement Manager' -or $settings.Result.Version -ne '1.1.0.0') { throw 'Unexpected plugin identity' }
     if ($settings.Result.Transport -ne 'Loopback') { throw 'Local transport not recognized' }
     foreach ($scheme in 'https','http') {
         $proxyHeaders = $headers + @{'X-Forwarded-For'='192.0.2.10'; 'X-Forwarded-Proto'=$scheme}
@@ -65,7 +65,7 @@ try {
         Write-Host "ASF proxy $scheme verified"
     }
     if ($settings.Result.SteamKit -ne $SteamKit.IsPresent -or $settings.Result.SteamWrites -ne $SteamKit.IsPresent) { throw 'Unexpected capabilities' }
-    if (Select-String -Quiet -Pattern 'ERROR.*(SessionHandler|ASFAchievementManager|OnBotSteam)' -Path $log) { throw 'Handler registration failed' }
+    if (Select-String -Quiet -Pattern 'ERROR.*(SessionHandler|EXAAchievementManager|OnBotSteam)' -Path $log) { throw 'Handler registration failed' }
     $bots = Test-ManagerResponse "$api/Bots" 200 $headers
     if ($bots.Result.Count -ne 2) { throw 'Expected two bots' }
     foreach ($path in 'Games','Dashboard','Games/620/Achievements','Games/620/Statistics','Games/620/Permissions','History','Backups') {

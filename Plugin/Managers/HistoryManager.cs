@@ -1,4 +1,4 @@
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal static class HistoryManager {
     internal static string List(AccountData data, string[] args, int page) {

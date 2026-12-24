@@ -2,7 +2,7 @@ using ArchiSteamFarm.Steam;
 using SteamKit2;
 using SteamKit2.Internal;
 
-namespace ASFAchievementManager;
+namespace EXAAchievementManager;
 
 internal record Game(uint Id, string Name, int? Minutes, bool? HasDlc, string? IconHash = null);
 internal record Achievement(string Api, string Name, string Description, string Icon, string GrayIcon,
