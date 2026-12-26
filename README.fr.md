@@ -60,6 +60,10 @@ Par défaut, le plugin accède à Steam en lecture seule. Si une valeur manque, 
 
 ---
 
+## Contributeurs
+
+Exadious
+
 <div align="center">
 
 EXADIOUS

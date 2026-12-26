@@ -60,6 +60,10 @@ Standardmäßig liest das Plugin Steam-Daten nur aus. Fehlt ein Wert, öffne die
 
 ---
 
+## Mitwirkende
+
+Exadious
+
 <div align="center">
 
 EXADIOUS

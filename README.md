@@ -60,6 +60,10 @@ Steam access is read-only by default. If a value is missing, check the SteamKit2
 
 ---
 
+## Contributors
+
+Exadious
+
 <div align="center">
 
 EXADIOUS

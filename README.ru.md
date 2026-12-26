@@ -60,6 +60,10 @@ Exadious Achievement Manager объединяет библиотеки Steam в�
 
 ---
 
+## Участники
+
+Exadious
+
 <div align="center">
 
 EXADIOUS
